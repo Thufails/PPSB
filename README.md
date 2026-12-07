@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/images/logo-ppsb.jpg" alt="Logo Pondok Peradaban Sukses Berkah" width="150">
+</p>
+
 # Pondok Peradaban Sukses Berkah
 
 ### Tumbuh dalam ilmu. Siap untuk berkarya.
@@ -14,7 +18,7 @@ Landing page **Pondok Peradaban Sukses Berkah (PPSB)** untuk memperkenalkan prog
 
 ## Tentang situs
 
-Website ini menjadi ruang informasi bagi calon santri dan orang tua untuk mengenal perjalanan belajar dan pembinaan di PPSB. Pengunjung dapat menjelajahi program, melihat lingkungan PPSB, membaca jawaban atas pertanyaan umum, lalu menghubungi tim melalui WhatsApp.
+Website ini menjadi ruang informasi bagi calon santri dan orang tua untuk mengenal perjalanan belajar dan pembinaan di PPSB. Pengunjung dapat menjelajahi program, melihat lingkungan PPSB, membaca jawaban atas pertanyaan umum, dan menemukan informasi pendaftaran.
 
 Situs dibuat sebagai landing page publik yang ringan dan responsif, tanpa framework atau proses build.
 
@@ -55,7 +59,7 @@ Situs menggunakan HTML, CSS, dan JavaScript murni; tidak memerlukan instalasi de
 - **HTML5** untuk struktur halaman yang semantik dan mudah diakses.
 - **CSS3** untuk design tokens, layout responsif, serta tampilan desktop dan mobile.
 - **Vanilla JavaScript** untuk navigasi mobile, FAQ, animasi ringan, dan interaksi halaman.
-- Navigasi anchor dengan scroll halus, tombol kembali ke atas, serta tombol WhatsApp.
+- Navigasi anchor dengan scroll halus, tombol kembali ke atas, dan CTA pendaftaran.
 - Dukungan `prefers-reduced-motion` untuk pengguna yang membatasi animasi.
 - Font Manrope dan DM Sans dengan fallback sans-serif.
 
@@ -86,16 +90,6 @@ PPSB/
 ├── index.html           # Landing page
 └── README.md
 ```
-
-## Informasi PPSB
-
-- **Alamat:** Jl. Nusa Indah, Kec. Bumiaji, Kota Batu
-- **WhatsApp:** [0858 9520 7715](https://wa.me/6285895207715)
-- **Instagram:** [@mppsb.official](https://instagram.com/mppsb.official)
-- **Facebook:** [mppsb.official](https://facebook.com/mppsb.official)
-- **Periode pendaftaran pada halaman:** 1–31 Desember 2026
-
-Untuk informasi pendaftaran terbaru dan tautan pendaftaran resmi, silakan hubungi tim PPSB melalui WhatsApp.
 
 ---
 
