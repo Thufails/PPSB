@@ -1,0 +1,1358 @@
+@media(max-width:1050px) {
+    .container {
+        width: min(var(--container), calc(100% - 48px))
+    }
+    .primary-nav {
+        gap: 19px
+    }
+    .hero-layout {
+        gap: 20px
+    }
+    .intro-grid {
+        gap: 55px
+    }
+    .outcomes-layout,
+    .requirements-layout,
+    .scholarship-layout,
+    .faq-layout {
+        gap: 60px
+    }
+    .hero h1 {
+        font-size: 64px
+    }
+    .facility-grid {
+        gap: 12px
+    }
+    .footer-top {
+        grid-template-columns: minmax(320px, 1.2fr) minmax(180px, .8fr);
+        gap: 24px 30px
+    }
+    .footer-identity {
+        grid-column: 1 / -1
+    }
+}
+
+@media(max-width:800px) {
+    .section-pad {
+        padding: 68px 0
+    }
+    .site-header {
+        height: 72px
+    }
+    .brand-logo {
+        width: 66px;
+        height: 66px
+    }
+    .brand-logo-footer {
+        width: 98px;
+        height: 98px
+    }
+    .container {
+        width: calc(100% - 42px)
+    }
+    .menu-toggle {
+        display: flex;
+        position: relative;
+        z-index: 31;
+        width: 42px;
+        height: 42px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        border: 1px solid rgba(255, 255, 255, .62);
+        background: rgba(var(--navy-rgb), .78);
+        color: #fff;
+        cursor: pointer;
+        transition: background-color .2s ease, border-color .2s ease, transform .2s ease
+    }
+    .menu-toggle span {
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: #fff;
+        transition: transform .2s ease, opacity .18s ease
+    }
+    .menu-toggle:hover {
+        border-color: rgba(255, 255, 255, .86);
+        background: rgba(var(--navy-rgb), .96)
+    }
+    .menu-toggle:active {
+        transform: scale(.96)
+    }
+    .menu-toggle[aria-expanded=true] span:first-child {
+        transform: translateY(7px) rotate(45deg)
+    }
+    .menu-toggle[aria-expanded=true] span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0)
+    }
+    .menu-toggle[aria-expanded=true] span:last-child {
+        transform: translateY(-7px) rotate(-45deg)
+    }
+    .primary-nav {
+        position: fixed;
+        inset: 72px 0 0;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: calc(100dvh - 72px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 24px max(24px, calc((100vw - 620px) / 2));
+        background: var(--navy);
+        color: #fff;
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity .2s, transform .2s, visibility .2s
+    }
+    .primary-nav.is-open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0)
+    }
+    .primary-nav>a:not(.button) {
+        padding: 16px 2px;
+        border-bottom: 1px solid rgba(255, 255, 255, .2);
+        color: #fff;
+        font-size: 17px
+    }
+    .primary-nav>a:not(.button):hover {
+        color: var(--gold-light)
+    }
+    .primary-nav .nav-cta {
+        margin-top: 23px
+    }
+    .hero {
+        padding-top: 56px
+    }
+    .hero-layout {
+        grid-template-columns: 1fr .8fr;
+        gap: 0
+    }
+    .hero h1 {
+        font-size: 53px
+    }
+    .hero-intro {
+        font-size: 14px
+    }
+    .hero-actions {
+        margin: 25px 0 38px
+    }
+    .hero-facts {
+        gap: 15px
+    }
+    .hero-facts div {
+        padding-right: 14px
+    }
+    .hero-facts strong {
+        font-size: 22px
+    }
+    .intro-grid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 38px
+    }
+    .intro-grid h2,
+    .outcomes-layout h2,
+    .requirements-heading h2,
+    .scholarship-copy h2,
+    .faq-layout h2 {
+        font-size: 40px
+    }
+    .intro-text {
+        padding-top: 29px
+    }
+    .intro-ribbon {
+        margin-top: 44px
+    }
+    .heading-split {
+        align-items: start;
+        flex-direction: column;
+        gap: 17px
+    }
+    .heading-split>p {
+        max-width: 510px
+    }
+    .timeline-item {
+        padding-right: 15px
+    }
+    .timeline-content {
+        padding-right: 12px
+    }
+    .timeline-content h3 {
+        font-size: 19px
+    }
+    .timeline-content>p:not(.timeline-duration) {
+        font-size: 12px
+    }
+    .learning-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+    .learning-wide {
+        grid-column: span 1
+    }
+    .learning-card {
+        min-height: 205px
+    }
+    .outcomes-layout {
+        grid-template-columns: .85fr 1.15fr;
+        gap: 38px
+    }
+    .requirements-layout {
+        grid-template-columns: .85fr 1.15fr;
+        gap: 38px
+    }
+    .scholarship-layout {
+        grid-template-columns: .7fr 1.3fr;
+        gap: 46px
+    }
+    .scholarship-emblem {
+        width: 220px;
+        height: 220px
+    }
+    .scholarship-emblem strong {
+        font-size: 67px
+    }
+    .benefit-list {
+        grid-template-columns: 1fr;
+        gap: 9px
+    }
+    .facility-grid {
+        grid-template-columns: 1fr 1fr
+    }
+    .facility-main {
+        grid-column: span 2
+    }
+    .faq-layout {
+        grid-template-columns: .75fr 1.25fr;
+        gap: 42px
+    }
+    .cta-layout {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 30px
+    }
+    .cta-section {
+        padding: 64px 0
+    }
+    .cta-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center
+    }
+    .cta-actions .cta-period {
+        flex-basis: 100%
+    }
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 26px 32px;
+        padding: 32px 0 28px
+    }
+    .footer-identity {
+        grid-column: 1 / -1
+    }
+    .scholarship-section.section-pad {
+        padding-block: 62px
+    }
+    .footer-bottom {
+        flex-wrap: wrap
+    }
+}
+
+@media(max-width:560px) {
+    body {
+        font-size: 15px
+    }
+    .container {
+        width: calc(100% - 38px)
+    }
+    .section-pad {
+        padding: 56px 0
+    }
+    html {
+        scroll-padding-top: 72px
+    }
+    .hero {
+        padding-top: 49px
+    }
+    .hero-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px
+    }
+    .hero-copy {
+        padding-bottom: 0
+    }
+    .hero h1 {
+        font-size: clamp(44px, 12vw, 60px)
+    }
+    .hero-intro {
+        font-size: 14px;
+        max-width: 470px
+    }
+    .hero-actions {
+        gap: 18px;
+        margin: 23px 0 28px;
+        flex-wrap: wrap
+    }
+    .hero-actions .button {
+        min-height: 48px
+    }
+    .hero-facts {
+        gap: 10px;
+        justify-content: space-between
+    }
+    .hero-facts div {
+        padding-right: 10px;
+        gap: 0 6px
+    }
+    .hero-facts strong {
+        font-size: 20px
+    }
+    .hero-facts span {
+        font-size: 9px
+    }
+    .eyebrow {
+        font-size: 9px
+    }
+    h2 {
+        font-size: 39px
+    }
+    .intro-grid {
+        display: block
+    }
+    .intro-grid h2 {
+        font-size: 42px
+    }
+    .intro-text {
+        padding-top: 22px;
+        font-size: 13px
+    }
+    .intro-text .lead,
+    .lead {
+        font-size: 16px
+    }
+    .intro-ribbon {
+        margin-top: 35px
+    }
+    .intro-ribbon p {
+        font-size: 12px
+    }
+    .section-heading {
+        margin-bottom: 34px
+    }
+    .section-heading h2 {
+        font-size: 40px
+    }
+    .heading-description {
+        font-size: 13px
+    }
+    .timeline {
+        display: block;
+        padding-top: 6px
+    }
+    .timeline:before {
+        top: 22px;
+        bottom: 22px;
+        left: 22px;
+        right: auto;
+        width: 1px;
+        height: auto
+    }
+    .timeline-item {
+        display: grid;
+        grid-template-columns: 47px 1fr;
+        gap: 16px;
+        padding: 0 0 26px
+    }
+    .timeline-marker {
+        width: 44px;
+        height: 44px
+    }
+    .timeline-content {
+        margin-top: 0;
+        padding: 4px 0 0
+    }
+    .timeline-content h3 {
+        font-size: 20px
+    }
+    .timeline-content>p:not(.timeline-duration) {
+        min-height: 0;
+        margin-bottom: 10px
+    }
+    .container-note {
+        margin-top: 6px
+    }
+    .learning-grid {
+        grid-template-columns: 1fr 1fr
+    }
+    .learning-card {
+        min-height: 185px;
+        padding: 17px 15px
+    }
+    .learning-card h3 {
+        margin-top: 39px;
+        font-size: 18px
+    }
+    .learning-card p {
+        font-size: 11px
+    }
+    .outcomes-layout,
+    .requirements-layout,
+    .scholarship-layout,
+    .faq-layout {
+        display: block
+    }
+    .outcomes-layout h2,
+    .requirements-heading h2,
+    .scholarship-copy h2,
+    .faq-layout h2 {
+        font-size: 41px
+    }
+    .outcomes-intro {
+        font-size: 13px
+    }
+    .outcome-list {
+        margin-top: 39px
+    }
+    .outcome-list article {
+        grid-template-columns: 29px 1fr auto;
+        gap: 9px;
+        padding: 15px 0
+    }
+    .outcome-list h3 {
+        font-size: 15px
+    }
+    .outcome-list p {
+        font-size: 11px
+    }
+    .outcome-note {
+        margin-top: 30px
+    }
+    .requirements-heading>p:not(.eyebrow) {
+        font-size: 13px
+    }
+    .requirements-list {
+        margin-top: 38px
+    }
+    .requirements-list li {
+        grid-template-columns: 30px 1fr 22px;
+        gap: 9px;
+        padding: 16px 0
+    }
+    .requirements-list strong {
+        font-size: 13px
+    }
+    .requirements-list small {
+        font-size: 10px
+    }
+    .scholarship-emblem {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto 48px
+    }
+    .scholarship-emblem strong {
+        font-size: 57px
+    }
+    .scholarship-emblem>span {
+        font-size: 8px
+    }
+    .scholarship-copy .lead {
+        font-size: 14px
+    }
+    .benefit-list {
+        margin: 22px 0
+    }
+    .benefit-list div {
+        font-size: 12px
+    }
+    .facility-grid {
+        grid-template-columns: 1fr;
+        gap: 14px
+    }
+    .facility-main {
+        grid-column: auto
+    }
+    .facility-caption {
+        padding: 16px
+    }
+    .facility-caption h3 {
+        font-size: 15px
+    }
+    .faq-aside {
+        font-size: 12px
+    }
+    .faq-list {
+        margin-top: 32px
+    }
+    .faq-list summary {
+        font-size: 13px;
+        padding: 17px 42px 17px 15px
+    }
+    .faq-list details p {
+        font-size: 12px
+    }
+    .cta-layout h2 {
+        font-size: 43px
+    }
+    .cta-layout>div:first-child>p:last-child {
+        font-size: 13px
+    }
+    .cta-actions {
+        flex-direction: column;
+        align-items: stretch
+    }
+    .cta-actions .button {
+        min-height: 57px;
+        padding: 0 14px;
+        font-size: 12px;
+        gap: 10px
+    }
+    .cta-actions>span {
+        padding: 0
+    }
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 28px 0 24px
+    }
+    .footer-identity {
+        grid-column: auto;
+        gap: 18px
+    }
+    .footer-motto {
+        font-size: 18px
+    }
+    .footer-contact,
+    .footer-social {
+        font-size: 10px
+    }
+    .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 18px;
+        font-size: 11px
+    }
+}
+
+/* Editorial typography and spacing refinement */
+body {
+    font-size: 17px;
+    line-height: 1.7
+}
+.primary-nav {
+    font-size: 15px;
+    font-weight: 600
+}
+.button {
+    min-height: 54px;
+    padding-inline: 25px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0
+}
+.button-small {
+    min-height: 46px;
+    padding-inline: 20px
+}
+.button-large {
+    min-height: 62px;
+    padding-inline: 28px
+}
+.button:hover {
+    transform: translateY(-1px)
+}
+.text-link {
+    gap: 0;
+    font-size: 15px;
+    font-weight: 700
+}
+.eyebrow {
+    margin-bottom: 18px;
+    font-size: 12px;
+    letter-spacing: .11em
+}
+h1,
+h2,
+h3 {
+    font-family: var(--display);
+    font-weight: 800;
+    letter-spacing: -.045em
+}
+h1 em,
+h2 em {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: inherit
+}
+.hero {
+    background-color: var(--navy)
+}
+.hero h1 {
+    font-size: clamp(54px, 6.6vw, 86px);
+    line-height: 1.04;
+    font-weight: 800
+}
+.hero-intro {
+    max-width: 550px;
+    font-size: 18px;
+    line-height: 1.7
+}
+.hero-facts span {
+    font-size: 13px
+}
+h2,
+.intro-grid h2,
+.outcomes-layout h2,
+.requirements-heading h2,
+.scholarship-copy h2,
+.faq-layout h2,
+.cta-layout h2 {
+    max-width: 720px;
+    font-size: clamp(40px, 4.5vw, 64px);
+    line-height: 1.12;
+    font-weight: 800
+}
+.intro-grid h2,
+.outcomes-layout h2,
+.requirements-heading h2,
+.scholarship-copy h2,
+.faq-layout h2,
+.cta-layout h2 {
+    font-size: clamp(42px, 4.2vw, 60px)
+}
+.intro-text,
+.heading-split>p,
+.heading-description,
+.outcomes-intro,
+.requirements-heading>p:not(.eyebrow),
+.scholarship-copy .lead,
+.cta-layout>div:first-child>p:last-child {
+    font-size: 17px;
+    line-height: 1.75
+}
+.intro-text .lead,
+.lead {
+    font-size: 19px;
+    line-height: 1.7
+}
+.intro-ribbon {
+    display: block;
+    padding: 24px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: transparent
+}
+.intro-ribbon p {
+    font-size: 16px
+}
+.section-heading {
+    margin-bottom: 42px
+}
+.timeline-content h3 {
+    font-size: 25px;
+    font-weight: 700
+}
+.timeline-duration {
+    font-size: 12px;
+    letter-spacing: .1em
+}
+.timeline-content>p:not(.timeline-duration) {
+    min-height: 0;
+    font-size: 16px;
+    line-height: 1.65
+}
+.fine-print {
+    font-size: 13px;
+    line-height: 1.65
+}
+.learning-card {
+    min-height: 190px;
+    padding: 27px 29px
+}
+.learning-feature {
+    border-top: 3px solid var(--gold);
+    background: var(--card-background)
+}
+.learning-card h3 {
+    margin: 14px 0 10px;
+    font-size: 25px;
+    font-weight: 700
+}
+.learning-card p {
+    max-width: 310px;
+    font-size: 16px;
+    line-height: 1.65
+}
+.outcomes-section {
+    background: var(--navy)
+}
+.outcome-list article {
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 21px 0
+}
+.outcome-list h3 {
+    font-size: 21px;
+    font-weight: 700
+}
+.outcome-list p {
+    font-size: 15px;
+    line-height: 1.6
+}
+.outcome-note {
+    font-size: 13px
+}
+.requirements-list li {
+    grid-template-columns: 1fr;
+    padding: 19px 0
+}
+.requirements-list strong {
+    font-size: 17px
+}
+.requirements-list small {
+    font-size: 14px;
+    line-height: 1.5
+}
+.scholarship-emblem {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    align-items: flex-start;
+    padding: 12px 0 12px 27px;
+    border: 0;
+    border-left: 4px solid var(--gold);
+    border-radius: 0;
+    outline: 0;
+    outline-offset: 0;
+    background: transparent;
+    color: var(--navy)
+}
+.scholarship-emblem>span {
+    font-size: 13px;
+    letter-spacing: .08em;
+    font-weight: 700;
+    text-transform: uppercase
+}
+.scholarship-emblem strong {
+    font-size: clamp(72px, 7vw, 94px);
+    font-weight: 800;
+    letter-spacing: -.08em;
+    color: var(--navy)
+}
+.scholarship-emblem sup {
+    font-size: 35px;
+    color: var(--gold-text)
+}
+.benefit-list div {
+    display: block;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.5
+}
+.facility-caption h3 {
+    font-size: 19px;
+    font-weight: 700
+}
+.facility-caption p {
+    font-size: 14px;
+    line-height: 1.55
+}
+.faq-list summary {
+    font-size: 17px;
+    line-height: 1.5
+}
+.faq-list details p {
+    font-size: 16px;
+    line-height: 1.7
+}
+.faq-aside {
+    font-size: 16px;
+    line-height: 1.7
+}
+.faq-list summary span {
+    width: 24px;
+    height: 24px
+}
+.faq-list summary span:before,
+.faq-list summary span:after {
+    top: 11px;
+    left: 6px;
+    width: 10px
+}
+.cta-section {
+    background: var(--navy)
+}
+.cta-layout h2 {
+    font-size: clamp(44px, 4.8vw, 66px)
+}
+.cta-actions>span {
+    font-size: 14px
+}
+.cta-actions .cta-period {
+    font-size: 13px
+}
+.footer-motto {
+    font-size: 23px;
+    font-weight: 600
+}
+.footer-contact,
+.footer-social {
+    font-size: 14px
+}
+.footer-contact strong,
+.footer-social strong {
+    font-size: 12px;
+    letter-spacing: .09em
+}
+.footer-bottom {
+    font-size: 12px
+}
+
+@media(max-width:800px) {
+    .primary-nav {
+        font-size: 17px
+    }
+    .hero h1 {
+        font-size: clamp(52px, 7vw, 72px)
+    }
+    .intro-grid h2,
+    .outcomes-layout h2,
+    .requirements-heading h2,
+    .scholarship-copy h2,
+    .faq-layout h2,
+    .cta-layout h2 {
+        font-size: clamp(42px, 6vw, 56px)
+    }
+    .intro-text {
+        font-size: 16px
+    }
+    .outcome-list article {
+        grid-template-columns: 1fr
+    }
+    .scholarship-emblem {
+        margin: 0 0 35px
+    }
+}
+
+@media(max-width:560px) {
+    body {
+        font-size: 16px
+    }
+    .primary-nav {
+        font-size: 18px
+    }
+    .brand-logo {
+        width: 64px;
+        height: 64px
+    }
+    .brand-logo-footer {
+        width: 90px;
+        height: 90px
+    }
+    .button {
+        min-height: 52px;
+        padding-inline: 18px;
+        font-size: 15px
+    }
+    .text-link {
+        font-size: 15px
+    }
+    .eyebrow {
+        font-size: 11px;
+        letter-spacing: .09em
+    }
+    .hero h1 {
+        font-size: clamp(45px, 11.5vw, 60px)
+    }
+    .hero-intro {
+        font-size: 16px
+    }
+    .hero-facts span {
+        font-size: 11px
+    }
+    h2,
+    .intro-grid h2,
+    .outcomes-layout h2,
+    .requirements-heading h2,
+    .scholarship-copy h2,
+    .faq-layout h2,
+    .cta-layout h2 {
+        font-size: clamp(38px, 10vw, 46px);
+        line-height: 1.12
+    }
+    .intro-text,
+    .intro-text .lead,
+    .lead,
+    .heading-split>p,
+    .heading-description,
+    .outcomes-intro,
+    .requirements-heading>p:not(.eyebrow),
+    .scholarship-copy .lead,
+    .cta-layout>div:first-child>p:last-child {
+        font-size: 16px
+    }
+    .intro-ribbon {
+        margin-top: 34px;
+        padding: 18px 0
+    }
+    .intro-ribbon p {
+        font-size: 15px
+    }
+    .section-heading {
+        margin-bottom: 30px
+    }
+    .timeline-content h3 {
+        font-size: 21px
+    }
+    .timeline-content>p:not(.timeline-duration) {
+        font-size: 15px
+    }
+    .learning-grid {
+        grid-template-columns: 1fr 1fr
+    }
+    .learning-card {
+        min-height: 164px;
+        padding: 19px 16px
+    }
+    .learning-card h3 {
+        margin: 9px 0 8px;
+        font-size: 20px
+    }
+    .learning-card p {
+        font-size: 14px;
+        line-height: 1.55
+    }
+    .outcome-list article {
+        padding: 17px 0
+    }
+    .outcome-list h3 {
+        font-size: 19px
+    }
+    .outcome-list p {
+        font-size: 14px
+    }
+    .requirements-list strong {
+        font-size: 16px
+    }
+    .requirements-list small {
+        font-size: 14px
+    }
+    .scholarship-emblem {
+        min-height: 0;
+        padding-left: 20px
+    }
+    .scholarship-section.section-pad {
+        padding-block: 52px
+    }
+    .scholarship-emblem strong {
+        font-size: 70px
+    }
+    .scholarship-emblem>span {
+        font-size: 11px
+    }
+    .benefit-list div {
+        font-size: 15px
+    }
+    .facility-caption h3 {
+        font-size: 18px
+    }
+    .facility-caption p {
+        font-size: 13px
+    }
+    .faq-list summary {
+        font-size: 16px;
+        padding: 17px 42px 17px 15px
+    }
+    .faq-list details p {
+        font-size: 15px
+    }
+    .faq-aside {
+        font-size: 15px
+    }
+    .cta-actions .button {
+        min-height: 56px;
+        font-size: 14px
+    }
+    .cta-actions>span,
+    .cta-actions .cta-period {
+        font-size: 13px
+    }
+    .footer-motto {
+        font-size: 19px
+    }
+    .footer-contact,
+    .footer-social {
+        font-size: 13px
+    }
+    .footer-contact strong,
+    .footer-social strong {
+        font-size: 11px
+    }
+    .footer-bottom {
+        font-size: 11px
+    }
+}
+
+/* Reusable card rhythm and low-key interaction states */
+.learning-grid {
+    grid-auto-rows: 1fr;
+    align-items: stretch
+}
+.learning-card,
+.learning-card.learning-wide {
+    grid-column: auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-color: var(--line);
+    transition: transform .24s ease, box-shadow .24s ease, background-color .24s ease
+}
+.learning-card h3 {
+    margin-top: 14px
+}
+.learning-card p {
+    margin-bottom: 0
+}
+.facility-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    align-items: stretch
+}
+.facility-card,
+.facility-card.facility-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    grid-column: auto;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease
+}
+.facility-card .facility-illustration,
+.facility-main .facility-illustration {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    transition: transform .45s ease
+}
+.photo-study {
+    object-position: center 52%
+}
+.photo-dorm {
+    object-position: center 56%
+}
+.photo-environment {
+    object-position: center 50%
+}
+.facility-caption {
+    flex: 1;
+    min-height: 94px;
+    padding: 20px 21px;
+    align-items: flex-start
+}
+.facility-caption>div {
+    min-width: 0
+}
+.benefit-list {
+    grid-auto-rows: 1fr;
+    align-items: stretch
+}
+.benefit-list div {
+    min-height: 82px;
+    padding: 17px 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease, background-color .24s ease
+}
+.outcome-list article {
+    border-radius: var(--radius-row);
+    transition: transform .24s ease, background-color .24s ease
+}
+@media(hover:hover) {
+    .learning-card:hover,
+    .facility-card:hover,
+    .benefit-list div:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(var(--navy-rgb), .1)
+    }
+    .learning-card:hover {
+        background: var(--card-background);
+        border-color: var(--gold)
+    }
+    .facility-card:hover {
+        border-color: var(--gold)
+    }
+    .facility-card:hover .facility-illustration {
+        transform: scale(1.025)
+    }
+    .benefit-list div:hover {
+        border-color: var(--gold);
+        background: var(--card-background)
+    }
+    .outcome-list article:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, .045)
+    }
+    .button:hover {
+        box-shadow: 0 7px 18px rgba(23, 43, 77, .14)
+    }
+}
+.reveal-ready .learning-card,
+.reveal-ready .facility-card {
+    transition: opacity .55s ease, transform .35s ease, box-shadow .35s ease, border-color .35s ease, background-color .35s ease
+}
+.button {
+    transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease
+}
+.button:hover {
+    transform: none
+}
+@media(hover:hover) {
+    .button:hover {
+        transform: translateY(-1px)
+    }
+}
+.button:active {
+    transform: translateY(0);
+    box-shadow: none
+}
+.button:focus-visible,
+.text-link:focus-visible,
+.primary-nav a:focus-visible,
+.faq-list summary:focus-visible,
+.whatsapp-float:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px
+}
+
+@media(max-width:560px) {
+    .whatsapp-float {
+        right: 18px;
+        bottom: 18px;
+        width: 56px;
+        height: 56px
+    }
+    .whatsapp-float svg {
+        width: 29px;
+        height: 29px
+    }
+    .whatsapp-tooltip {
+        display: none
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .whatsapp-float,
+    .whatsapp-tooltip {
+        transition: none
+    }
+}
+.faq-list details p {
+    animation: faq-answer-in .22s ease both
+}
+@keyframes faq-answer-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px)
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+.learning-grid .learning-card:nth-child(2).reveal,
+.facility-grid .facility-card:nth-child(2).reveal {
+    transition-delay: .04s
+}
+.learning-grid .learning-card:nth-child(3).reveal,
+.facility-grid .facility-card:nth-child(3).reveal {
+    transition-delay: .08s
+}
+.learning-grid .learning-card:nth-child(4).reveal {
+    transition-delay: .04s
+}
+.learning-grid .learning-card:nth-child(5).reveal {
+    transition-delay: .08s
+}
+@media(prefers-reduced-motion:reduce) {
+    .learning-card,
+    .facility-card,
+    .benefit-list div,
+    .outcome-list article,
+    .button,
+    .faq-list details p {
+        transition: none;
+        animation: none
+    }
+    .learning-card:hover,
+    .facility-card:hover,
+    .benefit-list div:hover,
+    .outcome-list article:hover,
+    .facility-card:hover .facility-illustration,
+    .button:hover,
+    .button:active {
+        transform: none;
+        box-shadow: none
+    }
+}
+
+/* Hero image composition and viewport sizing */
+.hero > .container {
+    width: min(1240px, calc(100% - 96px))
+}
+.hero-layout {
+    gap: clamp(48px, 5vw, 72px)
+}
+@media(max-width:1050px) {
+    .hero > .container {
+        width: min(1240px, calc(100% - 64px))
+    }
+    .hero-layout {
+        gap: 48px
+    }
+}
+@media(min-width:801px) and (max-height:800px) {
+    .hero {
+        padding-top: var(--navbar-height)
+    }
+    .hero-layout {
+        padding: 10px 0 18px
+    }
+    .hero h1 {
+        margin-bottom: 16px
+    }
+    .hero-actions {
+        margin: 16px 0 22px
+    }
+}
+@media(max-width:800px) {
+    :root {
+        --navbar-height: 72px
+    }
+    .hero {
+        min-height: auto;
+        padding-top: calc(var(--navbar-height) + 20px)
+    }
+    .hero:before {
+        background-position: center, center, 62% center
+    }
+    .hero > .container {
+        width: calc(100% - 42px)
+    }
+    .hero-layout {
+        flex: initial;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding: 24px 0 20px
+    }
+    .hero-visual {
+        display: none
+    }
+    .hero-copy {
+        max-width: 650px;
+        padding: 0
+    }
+    .hero-actions {
+        margin: 24px 0 28px
+    }
+    .site-header .menu-toggle span {
+        background: #fff
+    }
+    .site-header .primary-nav.is-open>a:not(.button) {
+        color: #fff
+    }
+    .site-header .primary-nav.is-open>a:not(.button):hover {
+        color: var(--gold-light)
+    }
+}
+@media(max-width:560px) {
+    .hero {
+        padding-top: calc(var(--navbar-height) + 4px)
+    }
+    .hero:before {
+        background-image: linear-gradient(90deg, rgba(var(--navy-deep-rgb), .82) 0%, rgba(var(--navy-rgb), .68) 72%, rgba(var(--navy-rgb), .48) 100%), linear-gradient(180deg, rgba(var(--navy-deep-rgb), .08) 34%, rgba(var(--navy-deep-rgb), .26) 72%, rgba(var(--navy-deep-rgb), .4) 100%), url("../assets/images/fasilitas-pusat-kegiatan-studi.png");
+        background-position: center, center, 62% center
+    }
+    .hero > .container {
+        width: calc(100% - 38px)
+    }
+    .hero-layout {
+        padding: 22px 0 16px
+    }
+    .hero-actions {
+        margin: 20px 0 24px;
+        gap: 16px
+    }
+    .hero-facts {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.7fr)
+    }
+    .hero-facts div {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 0 10px;
+        min-width: 0;
+        align-content: start
+    }
+    .hero-facts div:first-child {
+        padding-left: 0
+    }
+    .hero-facts strong {
+        grid-row: auto;
+        min-width: 0
+    }
+}
+
+/* Subject icons stay secondary to each learning card's title and copy. */
+.learning-card {
+    position: relative;
+}
+.learning-card .learning-icon {
+    position: absolute;
+    top: 24px;
+    right: 27px;
+    width: 32px;
+    height: 32px;
+    color: var(--gold-text);
+    transition: color .24s ease, transform .24s ease;
+    pointer-events: none;
+}
+.learning-card h3 {
+    margin: auto 0 10px;
+}
+@media(max-width:560px) {
+    .learning-card .learning-icon {
+        top: 17px;
+        right: 16px;
+        width: 26px;
+        height: 26px;
+    }
+}
+@media(hover:hover) {
+    .learning-card:hover .learning-icon {
+        color: var(--gold);
+        transform: translateY(-2px);
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .learning-card .learning-icon {
+        transition: none;
+    }
+    .learning-card:hover .learning-icon {
+        transform: none;
+    }
+}
