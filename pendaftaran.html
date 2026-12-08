@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172B4D">
+    <meta name="description" content="Formulir pendaftaran calon santri Pondok Peradaban Sukses Berkah.">
+    <title>Pendaftaran Santri Baru | PPSB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/registration.css">
+    <script src="js/registration.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#registration-form">Lewati ke formulir</a>
+    <main class="registration-shell">
+        <aside class="registration-aside" aria-label="Informasi pendaftaran PPSB">
+            <a class="registration-brand" href="index.html" aria-label="Kembali ke beranda PPSB">
+                <img src="assets/images/logo-ppsb.jpg" alt="Logo Pondok Peradaban Sukses Berkah">
+                <span><strong>Pondok Peradaban</strong><small>Sukses Berkah</small></span>
+            </a>
+            <div class="aside-copy">
+                <p class="eyebrow">Penerimaan santri baru · 2027/2028</p>
+                <h1>Mulai langkahmu<br><em>bersama PPSB.</em></h1>
+                <p class="aside-description">Lengkapi formulir secara bertahap. Siapkan data diri, informasi keluarga, riwayat pendidikan, dan dokumen persyaratan sebelum mengirim.</p>
+                <div class="aside-note"><strong>Formulir 5 tahap</strong><span>Data tersimpan selama halaman ini terbuka. Berkas tidak disimpan di browser.</span></div>
+            </div>
+            <nav class="step-navigation" aria-label="Tahapan formulir">
+                <ol>
+                    <li class="step-nav-item is-active" data-step-nav="0" aria-current="step"><span class="step-number">01</span><span><strong>Data calon santri</strong><small>Identitas dan alamat</small></span></li>
+                    <li class="step-nav-item" data-step-nav="1"><span class="step-number">02</span><span><strong>Orang tua / wali</strong><small>Kontak dan alamat keluarga</small></span></li>
+                    <li class="step-nav-item" data-step-nav="2"><span class="step-number">03</span><span><strong>Riwayat pendidikan</strong><small>Informasi sekolah</small></span></li>
+                    <li class="step-nav-item" data-step-nav="3"><span class="step-number">04</span><span><strong>Dokumen</strong><small>Persyaratan pendaftaran</small></span></li>
+                    <li class="step-nav-item" data-step-nav="4"><span class="step-number">05</span><span><strong>Review &amp; konfirmasi</strong><small>Periksa sebelum mengirim</small></span></li>
+                </ol>
+            </nav>
+            <a class="back-home" href="index.html">Kembali ke halaman PPSB</a>
+        </aside>
+
+        <section class="form-area" aria-label="Formulir pendaftaran">
+            <div class="form-topline"><span>Pendaftaran calon santri</span><span id="progress-label">Tahap 1 dari 5</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Progres formulir" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span id="progress-bar"></span></div>
+            <form id="registration-form" novalidate>
+                <section class="form-step is-active" data-step="0" aria-labelledby="step-title-1">
+                    <header class="step-heading"><p class="eyebrow">Tahap 01</p><h2 id="step-title-1">Data diri calon santri</h2><p>Masukkan identitas sesuai dokumen resmi. Kolom bertanda <span class="required-mark">*</span> wajib diisi.</p></header>
+                    <div class="field-grid">
+                        <label class="field field-wide"><span>Nama lengkap <b class="required-mark">*</b></span><input name="studentName" autocomplete="name" required placeholder="Nama sesuai identitas"><small>Gunakan nama lengkap sesuai dokumen resmi.</small></label>
+                        <label class="field"><span>NIK <b class="required-mark">*</b></span><input name="nik" inputmode="numeric" autocomplete="off" maxlength="16" required placeholder="16 digit NIK"><small>Masukkan 16 digit Nomor Induk Kependudukan.</small></label>
+                        <label class="field"><span>Jenis kelamin</span><input name="gender" value="Laki-laki" readonly aria-readonly="true"><small>Sesuai ketentuan program PPSB.</small></label>
+                        <label class="field"><span>Tempat lahir <b class="required-mark">*</b></span><input name="birthPlace" required autocomplete="off" placeholder="Kota atau kabupaten"></label>
+                        <!-- TODO PPSB: Jangan menambahkan batas usia 17–19 tahun sampai tanggal acuannya disetujui. -->
+                        <label class="field"><span>Tanggal lahir <b class="required-mark">*</b></span><input name="birthDate" type="date" required autocomplete="bday"></label>
+                        <label class="field"><span>WhatsApp calon santri <b class="required-mark">*</b></span><input name="studentPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Contoh: 0812 3456 7890"><small>Nomor calon santri dicatat terpisah dari kontak orang tua/wali.</small></label>
+                        <label class="field"><span>Email <span class="optional-tag">Opsional</span></span><input name="studentEmail" type="text" inputmode="email" autocomplete="email" placeholder="nama@email.com"><small>Isi dengan tanda “-” apabila tidak memiliki email.</small></label>
+                        <label class="field field-wide"><span>Alamat lengkap <b class="required-mark">*</b></span><textarea name="studentAddress" autocomplete="street-address" required rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, dan keterangan alamat"></textarea></label>
+                        <div class="field field-wide region-group" data-region-group="student">
+                            <div class="field-grid region-grid">
+                                <label class="field"><span>Provinsi <b class="required-mark">*</b></span><select name="studentProvince" required data-region="province"><option value="">Memuat provinsi…</option></select></label>
+                                <label class="field"><span>Kabupaten / Kota <b class="required-mark">*</b></span><select name="studentRegency" required data-region="regency" disabled><option value="">Pilih provinsi lebih dulu</option></select></label>
+                                <label class="field"><span>Kecamatan <b class="required-mark">*</b></span><select name="studentDistrict" required data-region="district" disabled><option value="">Pilih kabupaten/kota lebih dulu</option></select></label>
+                                <label class="field"><span>Desa / Kelurahan <b class="required-mark">*</b></span><select name="studentVillage" required data-region="village" disabled><option value="">Pilih kecamatan lebih dulu</option></select></label>
+                            </div>
+                            <p class="region-message" aria-live="polite"></p>
+                            <button class="text-button region-retry" type="button" hidden>Coba muat wilayah lagi</button>
+                        </div>
+                        <label class="field"><span>Kode pos <span class="optional-tag">Opsional</span></span><input name="studentPostalCode" inputmode="numeric" maxlength="10" autocomplete="postal-code" placeholder="Kode pos"><small>Isi dengan tanda “-” apabila tidak memiliki kode pos.</small></label>
+                    </div>
+                </section>
+
+                <section class="form-step" data-step="1" aria-labelledby="step-title-2" hidden>
+                    <header class="step-heading"><p class="eyebrow">Tahap 02</p><h2 id="step-title-2">Data orang tua / wali</h2><p>Isi informasi keluarga yang tersedia. Minimal satu nomor WhatsApp orang tua atau wali wajib dapat dihubungi.</p></header>
+                    <div class="family-grid">
+                        <fieldset class="field-card"><legend>Data ayah <span class="optional-tag">Opsional</span></legend><div class="field-stack">
+                            <label class="field"><span>Nama ayah</span><input name="fatherName" autocomplete="off" placeholder="Nama ayah"><small>Isi dengan tanda “-” apabila tidak ada atau tidak diketahui.</small></label>
+                            <label class="field"><span>Pekerjaan ayah</span><input name="fatherOccupation" autocomplete="off" placeholder="Pekerjaan"><small>Isi dengan tanda “-” apabila tidak ada atau tidak diketahui.</small></label>
+                            <label class="field"><span>WhatsApp ayah</span><input name="fatherPhone" type="tel" inputmode="tel" placeholder="Nomor yang dapat dihubungi"><small>Isi jika kontak ayah dapat dihubungi.</small></label>
+                        </div></fieldset>
+                        <fieldset class="field-card"><legend>Data ibu <span class="optional-tag">Opsional</span></legend><div class="field-stack">
+                            <label class="field"><span>Nama ibu</span><input name="motherName" autocomplete="off" placeholder="Nama ibu"><small>Isi dengan tanda “-” apabila tidak ada atau tidak diketahui.</small></label>
+                            <label class="field"><span>Pekerjaan ibu</span><input name="motherOccupation" autocomplete="off" placeholder="Pekerjaan"><small>Isi dengan tanda “-” apabila tidak ada atau tidak diketahui.</small></label>
+                            <label class="field"><span>WhatsApp ibu</span><input name="motherPhone" type="tel" inputmode="tel" placeholder="Nomor yang dapat dihubungi"><small>Isi jika kontak ibu dapat dihubungi.</small></label>
+                        </div></fieldset>
+                        <fieldset class="field-card field-card-wide"><legend>Data wali <span class="optional-tag">Opsional</span></legend><div class="field-grid">
+                            <label class="field"><span>Nama wali</span><input name="guardianName" placeholder="Nama wali"><small>Isi jika wali menjadi kontak keluarga.</small></label>
+                            <label class="field"><span>Hubungan dengan calon santri</span><input name="guardianRelation" placeholder="Contoh: paman"><small>Isi dengan tanda “-” apabila tidak ada wali khusus.</small></label>
+                            <label class="field"><span>WhatsApp wali</span><input name="guardianPhone" type="tel" inputmode="tel" placeholder="Nomor yang dapat dihubungi"><small>Isi jika kontak wali dapat dihubungi.</small></label>
+                            <p class="field-note field-wide" id="guardian-contact-note">Minimal satu kontak WhatsApp ayah, ibu, atau wali harus diisi.</p>
+                        </div></fieldset>
+                    </div>
+                    <label class="check-row address-same"><input name="guardianAddressSame" type="checkbox" checked><span><strong>Alamat orang tua/wali sama dengan alamat calon santri</strong><small>Alamat calon santri dari tahap sebelumnya akan digunakan.</small></span></label>
+                    <div class="guardian-address" data-guardian-address hidden>
+                        <div class="field-grid">
+                            <label class="field field-wide"><span>Alamat lengkap orang tua/wali <b class="required-mark">*</b></span><textarea name="guardianAddress" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, dan keterangan alamat" disabled></textarea></label>
+                            <div class="field field-wide region-group" data-region-group="guardian">
+                                <div class="field-grid region-grid">
+                                    <label class="field"><span>Provinsi <b class="required-mark">*</b></span><select name="guardianProvince" data-region="province" disabled><option value="">Memuat provinsi…</option></select></label>
+                                    <label class="field"><span>Kabupaten / Kota <b class="required-mark">*</b></span><select name="guardianRegency" data-region="regency" disabled><option value="">Pilih provinsi lebih dulu</option></select></label>
+                                    <label class="field"><span>Kecamatan <b class="required-mark">*</b></span><select name="guardianDistrict" data-region="district" disabled><option value="">Pilih kabupaten/kota lebih dulu</option></select></label>
+                                    <label class="field"><span>Desa / Kelurahan <b class="required-mark">*</b></span><select name="guardianVillage" data-region="village" disabled><option value="">Pilih kecamatan lebih dulu</option></select></label>
+                                </div>
+                                <p class="region-message" aria-live="polite"></p>
+                                <button class="text-button region-retry" type="button" hidden>Coba muat wilayah lagi</button>
+                            </div>
+                            <label class="field"><span>Kode pos <span class="optional-tag">Opsional</span></span><input name="guardianPostalCode" inputmode="numeric" maxlength="10" placeholder="Kode pos" disabled><small>Isi dengan tanda “-” apabila tidak memiliki kode pos.</small></label>
+                        </div>
+                    </div>
+                    <p class="validation-summary" data-validation-summary aria-live="polite"></p>
+                </section>
+
+                <section class="form-step" data-step="2" aria-labelledby="step-title-3" hidden>
+                    <header class="step-heading"><p class="eyebrow">Tahap 03</p><h2 id="step-title-3">Riwayat pendidikan</h2><p>Masukkan riwayat sekolah terakhir atau pendidikan yang sedang ditempuh. Informasi ini tidak menentukan kelayakan secara otomatis.</p></header>
+                    <div class="field-grid">
+                        <label class="field"><span>Jenjang pendidikan <b class="required-mark">*</b></span><select name="educationLevel" required><option value="">Pilih jenjang</option><option>SMA</option><option>MA</option><option>SMK</option><option>Sederajat</option></select></label>
+                        <label class="field"><span>Jenis sekolah</span><input name="schoolType" placeholder="Contoh: negeri, swasta, atau lainnya"><small>Isi dengan tanda “-” apabila tidak ada keterangan khusus.</small></label>
+                        <label class="field field-wide"><span>Nama sekolah <b class="required-mark">*</b></span><input name="schoolName" required placeholder="Nama sekolah"></label>
+                        <label class="field"><span>Jurusan / program keahlian <span class="optional-tag">Opsional</span></span><input name="schoolMajor" placeholder="Jurusan atau program"><small>Isi dengan tanda “-” apabila tidak ada.</small></label>
+                        <!-- TODO PPSB: Konfirmasi kebijakan pendaftar kelas XII; pilihan ini hanya mencatat status dan bukan filter kelayakan. -->
+                        <label class="field"><span>Status pendidikan <b class="required-mark">*</b></span><select name="educationStatus" required><option value="">Pilih status</option><option>Sudah lulus</option><option>Sedang menempuh pendidikan</option><option>Status lainnya</option></select><small>Status dicatat sebagai informasi dan tidak menolak pendaftaran secara otomatis.</small></label>
+                        <label class="field"><span>Tahun mulai <span class="optional-tag">Opsional</span></span><input name="schoolStartYear" inputmode="numeric" maxlength="4" placeholder="Contoh: 2023"><small>Isi dengan tanda “-” apabila tidak mengetahui tahunnya.</small></label>
+                        <label class="field"><span>Tahun lulus <span class="optional-tag">Opsional</span></span><input name="schoolGraduationYear" inputmode="numeric" maxlength="4" placeholder="Contoh: 2026"><small>Isi jika sudah lulus atau mengetahui perkiraan tahun lulus.</small></label>
+                        <label class="field field-wide"><span>Alamat sekolah <span class="optional-tag">Opsional</span></span><textarea name="schoolAddress" rows="3" placeholder="Alamat sekolah"></textarea><small>Isi dengan tanda “-” apabila tidak tersedia.</small></label>
+                    </div>
+                </section>
+
+                <section class="form-step" data-step="3" aria-labelledby="step-title-4" hidden>
+                    <header class="step-heading"><p class="eyebrow">Tahap 04</p><h2 id="step-title-4">Unggah dokumen</h2><p>Unggah berkas yang jelas dan dapat dibaca. Maksimal 5 MB untuk setiap file.</p></header>
+                    <!-- TODO PPSB: Konfirmasi format final dokumen umum dan pas foto sebelum publikasi. -->
+                    <div class="upload-notice"><strong>Format dokumen umum: PDF, JPG, JPEG, atau PNG.</strong><span>Format foto saat ini JPG/JPEG/PNG. Konfigurasi format dokumen dapat disesuaikan setelah ketentuan final PPSB dikonfirmasi.</span></div>
+                    <div class="upload-grid">
+                        <article class="upload-card" data-upload-group="identity">
+                            <div class="upload-card-heading"><span class="upload-index">01</span><div><h3>Identitas <b class="required-mark">*</b></h3><p>Unggah KK atau KTP. Minimal salah satu.</p></div></div>
+                            <div class="upload-slots">
+                                <label class="file-slot"><span>Kartu Keluarga (KK)</span><input type="file" name="fileKk" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" data-file-label="KK"><span class="file-control">Pilih file KK</span><small data-file-meta>Belum ada file</small><span class="file-preview" data-file-preview hidden></span><button class="text-button remove-file" type="button" hidden>Hapus file</button></label>
+                                <label class="file-slot"><span>KTP</span><input type="file" name="fileKtp" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" data-file-label="KTP"><span class="file-control">Pilih file KTP</span><small data-file-meta>Belum ada file</small><span class="file-preview" data-file-preview hidden></span><button class="text-button remove-file" type="button" hidden>Hapus file</button></label>
+                            </div><p class="upload-error" aria-live="polite"></p>
+                        </article>
+                        <article class="upload-card" data-upload-group="educationDocs">
+                            <div class="upload-card-heading"><span class="upload-index">02</span><div><h3>Bukti pendidikan <b class="required-mark">*</b></h3><p>Unggah ijazah atau SKL. Minimal salah satu.</p></div></div>
+                            <div class="upload-slots">
+                                <label class="file-slot"><span>Ijazah</span><input type="file" name="fileDiploma" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" data-file-label="Ijazah"><span class="file-control">Pilih file ijazah</span><small data-file-meta>Belum ada file</small><span class="file-preview" data-file-preview hidden></span><button class="text-button remove-file" type="button" hidden>Hapus file</button></label>
+                                <label class="file-slot"><span>Surat Keterangan Lulus (SKL)</span><input type="file" name="fileSkl" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" data-file-label="SKL"><span class="file-control">Pilih file SKL</span><small data-file-meta>Belum ada file</small><span class="file-preview" data-file-preview hidden></span><button class="text-button remove-file" type="button" hidden>Hapus file</button></label>
+                            </div><p class="upload-error" aria-live="polite"></p>
+                        </article>
+                        <article class="upload-card" data-upload-group="photo">
+                            <div class="upload-card-heading"><span class="upload-index">03</span><div><h3>Pas foto <b class="required-mark">*</b></h3><p>Format gambar JPG, JPEG, atau PNG.</p></div></div>
+                            <label class="file-slot"><span>File pas foto</span><input type="file" name="filePhoto" accept=".jpg,.jpeg,.png,image/jpeg,image/png" data-file-label="Pas foto" data-image-only="true"><span class="file-control">Pilih pas foto</span><small data-file-meta>Belum ada file</small><span class="file-preview" data-file-preview hidden></span><button class="text-button remove-file" type="button" hidden>Hapus file</button></label><p class="upload-error" aria-live="polite"></p>
+                        </article>
+                        <article class="upload-card" data-upload-group="birthCertificate">
+                            <div class="upload-card-heading"><span class="upload-index">04</span><div><h3>Akta kelahiran <b class="required-mark">*</b></h3><p>Unggah salinan yang terbaca.</p></div></div>
+                            <label class="file-slot"><span>File akta kelahiran</span><input type="file" name="fileBirthCertificate" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" data-file-label="Akta kelahiran"><span class="file-control">Pilih file akta</span><small data-file-meta>Belum ada file</small><span class="file-preview" data-file-preview hidden></span><button class="text-button remove-file" type="button" hidden>Hapus file</button></label><p class="upload-error" aria-live="polite"></p>
+                        </article>
+                        <article class="upload-card upload-card-wide" data-upload-group="supporting">
+                            <div class="upload-card-heading"><span class="upload-index">05</span><div><h3>Dokumen pendukung <span class="optional-tag">Opsional</span></h3><p>Unggah satu file tambahan apabila ada. Tidak perlu diunggah apabila tidak ada.</p></div></div>
+                            <label class="file-slot"><span>File pendukung</span><input type="file" name="fileSupporting" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" data-file-label="Dokumen pendukung"><span class="file-control">Pilih dokumen pendukung</span><small data-file-meta>Belum ada file</small><span class="file-preview" data-file-preview hidden></span><button class="text-button remove-file" type="button" hidden>Hapus file</button></label><p class="upload-error" aria-live="polite"></p>
+                        </article>
+                    </div>
+                    <p class="field-note">Periksa kembali keterbacaan dokumen sebelum melanjutkan. File hanya disimpan sementara di halaman ini dan tidak masuk ke localStorage.</p>
+                </section>
+
+                <section class="form-step" data-step="4" aria-labelledby="step-title-5" hidden>
+                    <header class="step-heading"><p class="eyebrow">Tahap 05</p><h2 id="step-title-5">Review &amp; konfirmasi</h2><p>Periksa kembali data dan dokumen. Gunakan tombol ubah pada setiap bagian jika perlu memperbaiki.</p></header>
+                    <div class="review-list" id="review-list"></div>
+                    <div class="consent-draft"><strong>Catatan persetujuan</strong><span>Redaksi persetujuan berikut masih berupa draf dan perlu disetujui PPSB sebelum formulir dipublikasikan.</span></div>
+                    <div class="consent-list">
+                        <label class="check-row"><input type="checkbox" name="consentTruth"><span>Saya menyatakan bahwa data dan dokumen yang diberikan benar. <b class="required-mark">*</b></span></label>
+                        <label class="check-row"><input type="checkbox" name="consentPrivacy"><span>Saya menyetujui pemrosesan data pribadi untuk keperluan pendaftaran dan seleksi PPSB. <b class="required-mark">*</b></span></label>
+                    </div>
+                    <div class="submission-notice" id="submission-status" role="status" aria-live="polite" hidden></div>
+                    <div class="integration-note"><span class="status-dot"></span><span>Pengiriman akan aktif setelah endpoint Google Apps Script PPSB dikonfigurasi. Formulir belum mengirim atau menyimpan data secara online.</span></div>
+                </section>
+
+                <div class="form-footer">
+                    <button class="button button-back" type="button" id="back-button" hidden>Kembali</button>
+                    <span class="form-footer-hint" id="form-footer-hint">Data wajib ditandai dengan <b class="required-mark">*</b></span>
+                    <button class="button button-primary" type="button" id="next-button">Lanjut</button>
+                    <button class="button button-primary" type="submit" id="submit-button" hidden>Kirim pendaftaran</button>
+                </div>
+                <p class="global-error" id="global-error" role="alert" hidden></p>
+            </form>
+            <section class="success-view" id="success-view" hidden tabindex="-1" aria-labelledby="success-title">
+                <div class="success-mark" aria-hidden="true">✓</div><p class="eyebrow">Pendaftaran PPSB</p><h2 id="success-title">Pendaftaran berhasil dikirim</h2>
+                <p>Data dan dokumen telah diterima. Simpan nomor registrasi berikut untuk informasi selanjutnya.</p>
+                <div class="registration-number"><span>Nomor registrasi</span><strong id="registration-number-value"></strong></div>
+                <p class="registration-status">Status awal: <strong id="registration-status-value">Menunggu Verifikasi Admin</strong></p>
+                <p>Tim PPSB akan memberikan informasi tindak lanjut melalui WhatsApp.</p>
+                <a class="button button-primary" id="success-whatsapp" href="https://wa.me/6285895207715" target="_blank" rel="noopener noreferrer">Hubungi PPSB via WhatsApp</a>
+                <a class="back-home success-home" href="index.html">Kembali ke halaman PPSB</a>
+            </section>
+            <footer class="form-page-footer"><span>© <span id="current-year"></span> Pondok Peradaban Sukses Berkah</span><a href="index.html">Kembali ke halaman utama</a></footer>
+        </section>
+    </main>
+</body>
+</html>

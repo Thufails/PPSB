@@ -34,7 +34,13 @@ Situs dibuat sebagai landing page publik yang ringan dan responsif, tanpa framew
 | **Persyaratan** | Persyaratan awal calon santri |
 | **Benefit dan beasiswa** | Beasiswa penuh, asrama, konsumsi, dan program pembinaan |
 | **Fasilitas** | Pusat kegiatan dan studi, asrama, serta lingkungan PPSB |
-| **FAQ dan pendaftaran** | Jawaban umum dan jalur untuk menghubungi PPSB |
+| **FAQ dan pendaftaran** | Jawaban umum dan akses ke formulir pendaftaran khusus |
+
+### Halaman pendaftaran
+
+`pendaftaran.html` menyediakan formulir calon santri dalam lima tahap: data diri, orang tua/wali, pendidikan, dokumen, dan review. Unggahan dibatasi 5 MB per file dan tidak disimpan di localStorage. Dropdown alamat menggunakan Emsifa API Wilayah Indonesia.
+
+Integrasi Apps Script, Google Sheets, dan Google Drive masih menunggu URL deployment dan kontrak respons backend. Sebelum itu dikonfigurasi, formulir tidak mengklaim pendaftaran berhasil atau menyimpan data secara online.
 
 ### Tahapan program
 
@@ -84,10 +90,13 @@ PPSB/
 │   └── images/          # Logo dan foto fasilitas
 ├── css/
 │   ├── style.css        # Design system dan gaya utama
-│   └── responsive.css   # Penyesuaian tablet dan mobile
+│   ├── responsive.css   # Penyesuaian landing page
+│   └── registration.css # Tampilan halaman pendaftaran
 ├── js/
-│   └── main.js          # Navigasi dan interaksi halaman
+│   ├── main.js          # Navigasi dan interaksi landing page
+│   └── registration.js  # Form multi-step dan validasi
 ├── index.html           # Landing page
+├── pendaftaran.html     # Formulir pendaftaran
 └── README.md
 ```
 
