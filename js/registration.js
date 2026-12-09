@@ -20,6 +20,8 @@
   const progressBar = document.querySelector('#progress-bar');
   const progressTrack = document.querySelector('.progress-track');
   const progressLabel = document.querySelector('#progress-label');
+  const globalErrorMessage = document.querySelector('[data-global-error-message]');
+  const errorStageLinks = document.querySelector('[data-error-stage-links]');
   const backButton = document.querySelector('#back-button');
   const nextButton = document.querySelector('#next-button');
   const submitButton = document.querySelector('#submit-button');
@@ -30,6 +32,7 @@
   const regionCache = new Map();
   let activeStep = 0;
   let sending = false;
+  let validationAttempted = false;
 
   document.querySelector('#current-year').textContent = new Date().getFullYear();
   steps.forEach((step) => step.querySelector('h2')?.setAttribute('tabindex', '-1'));
@@ -39,9 +42,10 @@
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
-  const setGlobalError = (message = '') => {
-    globalError.textContent = message;
-    globalError.hidden = !message;
+  const clearGlobalError = () => {
+    globalErrorMessage.textContent = '';
+    errorStageLinks.replaceChildren();
+    globalError.hidden = true;
   };
 
   const setStage = (index, { focus = true, scroll = true } = {}) => {
@@ -53,7 +57,6 @@
 
     stepNavItems.forEach((item, stepIndex) => {
       item.classList.toggle('is-active', stepIndex === activeStep);
-      item.classList.toggle('is-complete', stepIndex < activeStep);
       if (stepIndex === activeStep) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
     });
@@ -66,9 +69,9 @@
     nextButton.hidden = activeStep === steps.length - 1;
     submitButton.hidden = activeStep !== steps.length - 1;
     footerHint.hidden = activeStep === steps.length - 1;
-    setGlobalError('');
 
     if (activeStep === 4) renderReview();
+    updateStepStatuses();
     if (focus) window.requestAnimationFrame(() => steps[activeStep].querySelector('h2')?.focus({ preventScroll: true }));
     if (scroll) {
       const top = document.querySelector('.form-area').getBoundingClientRect().top + window.scrollY - 14;
@@ -288,93 +291,167 @@
 
   const normalizePhone = (value) => value.replace(/[\s().-]/g, '').replace(/^\+/, '');
   const isValidPhone = (value) => /^(?:0\d{8,13}|62\d{8,13})$/.test(normalizePhone(value));
-  const setInputError = (input, message) => {
-    input.setCustomValidity(message);
-    input.setAttribute('aria-invalid', message ? 'true' : 'false');
+  const fieldLabel = (control) => {
+    const label = control.closest('.field')?.querySelector(':scope > span:first-child')
+      || control.closest('.file-slot')?.querySelector(':scope > span:first-child');
+    return label?.textContent.replace(/\*/g, '').replace(/\s+/g, ' ').trim() || control.name || 'Bagian ini';
   };
 
-  const validateCustomFields = (stepIndex) => {
-    let firstInvalid = null;
-    const invalidate = (input, message) => {
-      setInputError(input, message);
-      if (message && !firstInvalid) firstInvalid = input;
+  const getStageIssues = (stepIndex) => {
+    const issues = [];
+    const addIssue = (message, control = null, card = null, label = '') => {
+      issues.push({ stepIndex, message, control, card, label: label || (control ? fieldLabel(control) : 'Bagian ini') });
     };
+    const stage = steps[stepIndex];
+
+    [...stage.querySelectorAll('input, select, textarea')].forEach((control) => {
+      if (control.disabled || control.type === 'file' || control.name === 'gender') return;
+      if (!control.checkValidity()) addIssue(control.validationMessage || 'Periksa kembali bagian ini.', control);
+    });
 
     if (stepIndex === 0) {
       const nik = form.elements.namedItem('nik');
-      if (nik.value && !/^\d{16}$/.test(nik.value.trim())) invalidate(nik, 'NIK harus terdiri dari 16 digit angka.');
-      else invalidate(nik, '');
+      if (nik.value.trim() && !/^\d{16}$/.test(nik.value.trim())) addIssue('NIK harus terdiri dari 16 digit angka.', nik);
       const email = form.elements.namedItem('studentEmail');
       const emailValue = email.value.trim();
-      if (emailValue && emailValue !== '-' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) invalidate(email, 'Masukkan alamat email yang valid atau kosongkan kolom ini.');
-      else invalidate(email, '');
+      if (emailValue && emailValue !== '-' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) addIssue('Masukkan alamat email yang valid atau kosongkan kolom ini.', email);
       const phone = form.elements.namedItem('studentPhone');
-      if (phone.value.trim() && !isValidPhone(phone.value)) invalidate(phone, 'Masukkan nomor WhatsApp yang valid.');
-      else invalidate(phone, '');
+      if (phone.value.trim() && !isValidPhone(phone.value)) addIssue('Masukkan nomor WhatsApp calon santri yang valid.', phone);
+
+      stage.querySelectorAll('select[data-region]').forEach((select) => {
+        if (select.disabled && !select.value) addIssue('Pilih wilayah. Jika pilihan belum tersedia, coba muat ulang data wilayah.', select);
+      });
     }
 
     if (stepIndex === 1) {
       const contacts = ['fatherPhone', 'motherPhone', 'guardianPhone'].map((name) => form.elements.namedItem(name));
       const anyContact = contacts.some((input) => input.value.trim() && input.value.trim() !== '-');
-      const summary = document.querySelector('[data-validation-summary]');
-      summary.textContent = anyContact ? '' : 'Isi minimal satu nomor WhatsApp ayah, ibu, atau wali yang dapat dihubungi.';
-      if (!anyContact && !firstInvalid) firstInvalid = contacts[0];
+      if (!anyContact) addIssue('Isi minimal satu nomor WhatsApp ayah, ibu, atau wali yang dapat dihubungi.', contacts[0], null, 'Kontak orang tua/wali');
       contacts.forEach((input) => {
-        if (input.value.trim() && input.value.trim() !== '-' && !isValidPhone(input.value)) invalidate(input, 'Masukkan nomor WhatsApp yang valid.');
-        else invalidate(input, '');
+        if (input.value.trim() && input.value.trim() !== '-' && !isValidPhone(input.value)) addIssue('Masukkan nomor WhatsApp yang valid.', input);
       });
+
+      if (!addressSame.checked) {
+        stage.querySelector('[data-guardian-address]')?.querySelectorAll('select[data-region]').forEach((select) => {
+          if (select.disabled && !select.value) addIssue('Pilih wilayah alamat orang tua/wali. Jika pilihan belum tersedia, coba muat ulang data wilayah.', select);
+        });
+      }
     }
 
     if (stepIndex === 2) {
       ['schoolStartYear', 'schoolGraduationYear'].forEach((name) => {
         const input = form.elements.namedItem(name);
         const value = input.value.trim();
-        if (value && value !== '-' && !/^\d{4}$/.test(value)) invalidate(input, 'Masukkan tahun dengan 4 digit atau kosongkan kolom ini.');
-        else invalidate(input, '');
+        if (value && value !== '-' && !/^\d{4}$/.test(value)) addIssue('Masukkan tahun dengan 4 digit atau kosongkan kolom ini.', input);
       });
     }
-    return firstInvalid;
-  };
 
-  const validateVisibleFields = (stepIndex) => {
-    const invalidCustom = validateCustomFields(stepIndex);
-    const activeSection = steps[stepIndex];
-    const invalidNative = [...activeSection.querySelectorAll('input:required, select:required, textarea:required')]
-      .find((input) => !input.disabled && !input.checkValidity());
-    const firstInvalid = invalidCustom || invalidNative;
-    if (firstInvalid) {
-      firstInvalid.setAttribute('aria-invalid', 'true');
-      firstInvalid.reportValidity();
-      firstInvalid.focus({ preventScroll: true });
-      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return false;
+    if (stepIndex === 3) {
+      stage.querySelectorAll('input[type="file"]').forEach((input) => {
+        const file = input.files?.[0];
+        if (!file) return;
+        if (file.size > CONFIG.maxFileBytes) addIssue('Ukuran file melebihi batas 5 MB.', input, input.closest('.upload-card'));
+        else if (!fileTypeAllowed(file, input)) addIssue('Format file tidak sesuai dengan jenis dokumen ini.', input, input.closest('.upload-card'));
+      });
+
+      const groups = [
+        { selector: '[data-upload-group="identity"]', names: ['fileKk', 'fileKtp'], message: 'Unggah minimal satu dokumen identitas: KK atau KTP.' },
+        { selector: '[data-upload-group="educationDocs"]', names: ['fileDiploma', 'fileSkl'], message: 'Unggah minimal satu bukti pendidikan: ijazah atau SKL.' },
+        { selector: '[data-upload-group="photo"]', names: ['filePhoto'], message: 'Pas foto wajib diunggah.' },
+        { selector: '[data-upload-group="birthCertificate"]', names: ['fileBirthCertificate'], message: 'Akta kelahiran wajib diunggah.' },
+      ];
+      groups.forEach(({ selector, names, message }) => {
+        const card = stage.querySelector(selector);
+        const hasValidFile = names.some((name) => {
+          const input = form.elements.namedItem(name);
+          const file = input.files?.[0];
+          return file && file.size <= CONFIG.maxFileBytes && fileTypeAllowed(file, input);
+        });
+        if (!hasValidFile) addIssue(message, card.querySelector('input[type="file"]'), card, card.querySelector('h3')?.textContent.replace(/\*/g, '').trim());
+      });
     }
-    activeSection.querySelectorAll('[aria-invalid="true"]').forEach((input) => input.removeAttribute('aria-invalid'));
-    return true;
+
+    if (stepIndex === 4) {
+      const truth = form.elements.namedItem('consentTruth');
+      const privacy = form.elements.namedItem('consentPrivacy');
+      if (!truth.checked) addIssue('Setujui pernyataan kebenaran data.', truth, null, 'Persetujuan kebenaran data');
+      if (!privacy.checked) addIssue('Setujui pemrosesan data pribadi.', privacy, null, 'Persetujuan data pribadi');
+    }
+
+    return issues;
   };
 
-  const validateUploads = () => {
-    let firstInvalidCard = null;
-    const rules = [
-      { selector: '[data-upload-group="identity"]', names: ['fileKk', 'fileKtp'], message: 'Unggah minimal satu dokumen identitas: KK atau KTP.' },
-      { selector: '[data-upload-group="educationDocs"]', names: ['fileDiploma', 'fileSkl'], message: 'Unggah minimal satu bukti pendidikan: ijazah atau SKL.' },
-      { selector: '[data-upload-group="photo"]', names: ['filePhoto'], message: 'Pas foto wajib diunggah.' },
-      { selector: '[data-upload-group="birthCertificate"]', names: ['fileBirthCertificate'], message: 'Akta kelahiran wajib diunggah.' },
-    ];
-    rules.forEach(({ selector, names, message }) => {
-      const card = form.querySelector(selector);
-      const hasFile = names.some((name) => form.elements.namedItem(name).files?.length);
-      const error = card.querySelector('.upload-error');
-      card.classList.toggle('has-error', !hasFile);
-      error.textContent = hasFile ? '' : message;
-      if (!hasFile && !firstInvalidCard) firstInvalidCard = card;
+  const getAllValidationIssues = () => steps.flatMap((_, index) => getStageIssues(index));
+
+  const stageHasData = (stepIndex) => {
+    const stage = steps[stepIndex];
+    const hasTextOrChoice = [...stage.querySelectorAll('input, select, textarea')].some((control) => {
+      if (control.disabled || control.type === 'file' || control.name === 'gender' || control.name === 'guardianAddressSame') return false;
+      if (control.type === 'checkbox') return control.checked;
+      const value = control.value.trim();
+      return value !== '' && value !== '-';
     });
-    if (firstInvalidCard) {
-      firstInvalidCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      firstInvalidCard.querySelector('input[type="file"]')?.focus({ preventScroll: true });
-      return false;
+    const hasFile = [...stage.querySelectorAll('input[type="file"]')].some((input) => input.files?.length);
+    return hasTextOrChoice || hasFile;
+  };
+
+  const updateStepStatuses = () => {
+    stepNavItems.forEach((item, stepIndex) => {
+      const hasData = stageHasData(stepIndex);
+      const hasIssues = getStageIssues(stepIndex).length > 0;
+      const status = !hasData ? 'empty' : hasIssues ? 'incomplete' : 'complete';
+      const statusText = status === 'empty' ? 'Belum diisi' : status === 'incomplete' ? 'Perlu dilengkapi' : 'Lengkap';
+      const shortStatusText = status === 'empty' ? 'Belum' : status === 'incomplete' ? 'Belum lengkap' : 'Lengkap';
+      item.classList.toggle('is-empty', status === 'empty');
+      item.classList.toggle('has-data', hasData);
+      item.classList.toggle('is-incomplete', status === 'incomplete');
+      item.classList.toggle('is-complete', status === 'complete');
+      item.querySelector('[data-step-status]').textContent = window.matchMedia('(max-width: 820px)').matches ? shortStatusText : statusText;
+      const title = item.querySelector('strong').textContent;
+      item.setAttribute('aria-label', `Tahap ${stepIndex + 1}, ${title}. Status: ${statusText}.`);
+      item.title = statusText;
+    });
+  };
+
+  const renderValidationFeedback = (issues) => {
+    form.querySelectorAll('[aria-invalid="true"]').forEach((control) => control.removeAttribute('aria-invalid'));
+    const invalidControls = new Set(issues.map((issue) => issue.control).filter(Boolean));
+    invalidControls.forEach((control) => control.setAttribute('aria-invalid', 'true'));
+
+    form.querySelectorAll('.upload-card').forEach((card) => {
+      const cardIssues = issues.filter((issue) => issue.card === card);
+      card.classList.toggle('has-error', cardIssues.length > 0);
+      card.querySelector('.upload-error').textContent = [...new Set(cardIssues.map((issue) => issue.message))].join(' ');
+    });
+    const contactIssue = issues.find((issue) => issue.stepIndex === 1 && issue.label === 'Kontak orang tua/wali');
+    document.querySelector('[data-validation-summary]').textContent = contactIssue?.message || '';
+
+    if (!issues.length) {
+      clearGlobalError();
+      return;
     }
-    return true;
+
+    globalErrorMessage.textContent = 'Masih ada data yang perlu dilengkapi sebelum pendaftaran dapat dikirim. Buka tahap berikut untuk memeriksa:';
+    errorStageLinks.replaceChildren();
+    const stageGroups = [...new Set(issues.map((issue) => issue.stepIndex))];
+    stageGroups.forEach((stepIndex) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.goStep = String(stepIndex);
+      const title = stepNavItems[stepIndex].querySelector('strong').textContent;
+      const issueCount = issues.filter((issue) => issue.stepIndex === stepIndex).length;
+      button.textContent = `Tahap ${stepIndex + 1} — ${title} (${issueCount})`;
+      errorStageLinks.append(button);
+    });
+    globalError.hidden = false;
+  };
+
+  const focusIssue = (issue) => {
+    const target = issue.control || issue.card?.querySelector('input[type="file"]');
+    if (!target) return;
+    if (target.willValidate && !target.checkValidity()) target.reportValidity();
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   const valueOf = (name) => {
@@ -538,14 +615,6 @@
 
   const submitRegistration = async () => {
     if (sending) return;
-    if (!form.elements.namedItem('consentTruth').checked || !form.elements.namedItem('consentPrivacy').checked) {
-      showSubmissionMessage('Centang kedua persetujuan sebelum mengirim formulir.');
-      const missing = !form.elements.namedItem('consentTruth').checked
-        ? form.elements.namedItem('consentTruth')
-        : form.elements.namedItem('consentPrivacy');
-      missing.focus();
-      return;
-    }
     if (!CONFIG.appsScriptEndpoint) {
       showSubmissionMessage('Pengiriman online belum aktif karena endpoint Google Apps Script belum dikonfigurasi. Data dan dokumen belum dikirim atau disimpan. Silakan hubungi PPSB untuk informasi pendaftaran.');
       return;
@@ -582,31 +651,42 @@
     }
   };
 
-  nextButton.addEventListener('click', () => {
-    if (activeStep === 3 && !validateUploads()) return;
-    if (!validateVisibleFields(activeStep)) return;
-    if (activeStep === 2) {
-      setStage(3);
-      return;
-    }
-    setStage(activeStep + 1);
-  });
+  nextButton.addEventListener('click', () => setStage(activeStep + 1));
 
   backButton.addEventListener('click', () => setStage(activeStep - 1));
+  stepNavItems.forEach((item) => item.addEventListener('click', () => setStage(Number(item.dataset.stepNav))));
+  window.matchMedia('(max-width: 820px)').addEventListener?.('change', updateStepStatuses);
+  errorStageLinks.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-go-step]');
+    if (button) setStage(Number(button.dataset.goStep));
+  });
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (activeStep !== 4 || sending) return;
+    validationAttempted = true;
+    const issues = getAllValidationIssues();
+    renderValidationFeedback(issues);
+    updateStepStatuses();
+    if (issues.length) {
+      setStage(issues[0].stepIndex, { focus: false });
+      window.requestAnimationFrame(() => focusIssue(issues[0]));
+      return;
+    }
     submitRegistration();
   });
 
-  form.addEventListener('input', (event) => {
+  const handleFormChange = (event) => {
     const control = event.target;
     if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement || control instanceof HTMLSelectElement)) return;
     control.setCustomValidity('');
     if (control.getAttribute('aria-invalid') === 'true') control.removeAttribute('aria-invalid');
     if (submissionStatus && !submissionStatus.hidden) submissionStatus.hidden = true;
-    if (activeStep === 1) document.querySelector('[data-validation-summary]').textContent = '';
-  });
+    if (validationAttempted) renderValidationFeedback(getAllValidationIssues());
+    updateStepStatuses();
+  };
+  form.addEventListener('input', handleFormChange);
+  form.addEventListener('change', handleFormChange);
 
   window.addEventListener('beforeunload', () => {
     form.querySelectorAll('[data-object-url]').forEach((preview) => URL.revokeObjectURL(preview.dataset.objectUrl));

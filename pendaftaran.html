@@ -28,15 +28,15 @@
                 <p class="eyebrow">Penerimaan santri baru · 2027/2028</p>
                 <h1>Mulai langkahmu<br><em>bersama PPSB.</em></h1>
                 <p class="aside-description">Lengkapi formulir secara bertahap. Siapkan data diri, informasi keluarga, riwayat pendidikan, dan dokumen persyaratan sebelum mengirim.</p>
-                <div class="aside-note"><strong>Formulir 5 tahap</strong><span>Data tersimpan selama halaman ini terbuka. Berkas tidak disimpan di browser.</span></div>
+                <div class="aside-note"><strong>Formulir 5 tahap</strong><span>Isi bertahap dan buka tahap mana pun kapan saja. Data serta berkas pilihan tetap terjaga selama halaman ini terbuka.</span></div>
             </div>
             <nav class="step-navigation" aria-label="Tahapan formulir">
                 <ol>
-                    <li class="step-nav-item is-active" data-step-nav="0" aria-current="step"><span class="step-number">01</span><span><strong>Data calon santri</strong><small>Identitas dan alamat</small></span></li>
-                    <li class="step-nav-item" data-step-nav="1"><span class="step-number">02</span><span><strong>Orang tua / wali</strong><small>Kontak dan alamat keluarga</small></span></li>
-                    <li class="step-nav-item" data-step-nav="2"><span class="step-number">03</span><span><strong>Riwayat pendidikan</strong><small>Informasi sekolah</small></span></li>
-                    <li class="step-nav-item" data-step-nav="3"><span class="step-number">04</span><span><strong>Dokumen</strong><small>Persyaratan pendaftaran</small></span></li>
-                    <li class="step-nav-item" data-step-nav="4"><span class="step-number">05</span><span><strong>Review &amp; konfirmasi</strong><small>Periksa sebelum mengirim</small></span></li>
+                    <li><button class="step-nav-item is-active is-empty" type="button" data-step-nav="0" aria-current="step" aria-label="Tahap 1, Data calon santri"><span class="step-number">01</span><span><strong>Data calon santri</strong><small>Identitas dan alamat</small><small class="step-status" data-step-status>Belum diisi</small></span></button></li>
+                    <li><button class="step-nav-item is-empty" type="button" data-step-nav="1" aria-label="Tahap 2, Orang tua atau wali"><span class="step-number">02</span><span><strong>Orang tua / wali</strong><small>Kontak dan alamat keluarga</small><small class="step-status" data-step-status>Belum diisi</small></span></button></li>
+                    <li><button class="step-nav-item is-empty" type="button" data-step-nav="2" aria-label="Tahap 3, Riwayat pendidikan"><span class="step-number">03</span><span><strong>Riwayat pendidikan</strong><small>Informasi sekolah</small><small class="step-status" data-step-status>Belum diisi</small></span></button></li>
+                    <li><button class="step-nav-item is-empty" type="button" data-step-nav="3" aria-label="Tahap 4, Dokumen"><span class="step-number">04</span><span><strong>Dokumen</strong><small>Persyaratan pendaftaran</small><small class="step-status" data-step-status>Belum diisi</small></span></button></li>
+                    <li><button class="step-nav-item is-empty" type="button" data-step-nav="4" aria-label="Tahap 5, Review dan konfirmasi"><span class="step-number">05</span><span><strong>Review &amp; konfirmasi</strong><small>Periksa sebelum mengirim</small><small class="step-status" data-step-status>Belum diisi</small></span></button></li>
                 </ol>
             </nav>
             <a class="back-home" href="index.html">Kembali ke halaman PPSB</a>
@@ -180,7 +180,10 @@
                     <button class="button button-primary" type="button" id="next-button">Lanjut</button>
                     <button class="button button-primary" type="submit" id="submit-button" hidden>Kirim pendaftaran</button>
                 </div>
-                <p class="global-error" id="global-error" role="alert" hidden></p>
+                <div class="global-error" id="global-error" role="alert" hidden>
+                    <p data-global-error-message></p>
+                    <div class="error-stage-links" data-error-stage-links></div>
+                </div>
             </form>
             <section class="success-view" id="success-view" hidden tabindex="-1" aria-labelledby="success-title">
                 <div class="success-mark" aria-hidden="true">✓</div><p class="eyebrow">Pendaftaran PPSB</p><h2 id="success-title">Pendaftaran berhasil dikirim</h2>

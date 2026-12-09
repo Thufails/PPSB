@@ -203,15 +203,23 @@ img {
 
 .step-nav-item {
     display: flex;
+    width: 100%;
     min-height: 50px;
     align-items: center;
     gap: 13px;
     padding: 6px 9px;
     border: 1px solid transparent;
     border-radius: 8px;
+    background: transparent;
     color: #CAD2E0;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
     transition: background-color .2s ease, border-color .2s ease, color .2s ease
 }
+
+.step-nav-item:hover { border-color: rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06) }
+.step-nav-item:focus-visible { outline: 3px solid rgba(230, 212, 155, .6); outline-offset: 2px }
 
 .step-number {
     display: grid;
@@ -243,14 +251,18 @@ img {
     font-size: 10px
 }
 
+.step-nav-item .step-status { margin-top: 2px; font-size: 9px; font-weight: 700 }
+.step-nav-item.is-empty .step-status { color: #A8B3C2 }
+.step-nav-item.is-incomplete .step-status { color: #E5BF70 }
+.step-nav-item.is-complete .step-status { color: #B8D4C5 }
+
 .step-nav-item.is-active {
     border-color: rgba(230, 212, 155, .28);
     background: rgba(255, 255, 255, .08);
     color: #fff
 }
 
-.step-nav-item.is-active .step-number,
-.step-nav-item.is-complete .step-number {
+.step-nav-item.is-active .step-number {
     border-color: var(--registration-gold);
     background: var(--registration-gold);
     color: var(--registration-navy-deep)
@@ -259,6 +271,10 @@ img {
 .step-nav-item.is-complete {
     color: #F0E7C9
 }
+
+.step-nav-item.is-complete:not(.is-active) .step-number { border-color: #A9C8B8; background: #A9C8B8; color: #173C2D }
+.step-nav-item.is-incomplete:not(.is-active) .step-number { border-color: #D3AC5E; color: #E5BF70 }
+.step-nav-item.is-empty:not(.is-active) .step-number { color: #AAB5C4 }
 
 .back-home {
     display: inline-flex;
@@ -967,10 +983,20 @@ a:focus-visible,
 
 .global-error {
     margin: 0 0 12px;
+    padding: 14px 16px;
+    border: 1px solid #E7B7B7;
+    border-radius: 8px;
+    background: #FFF7F7;
     color: var(--registration-danger);
     font-size: 12px;
     font-weight: 600
 }
+
+.global-error > p { margin: 0 0 8px }
+.error-stage-links { display: flex; flex-wrap: wrap; gap: 7px }
+.error-stage-links button { min-height: 32px; padding: 5px 9px; border: 1px solid #E3C4C4; border-radius: 6px; background: #fff; color: #7D3636; cursor: pointer; font-size: 10px; font-weight: 700 }
+.error-stage-links button:hover { border-color: #B97878; background: #FFF1F1 }
+.error-stage-links button:focus-visible { outline: 3px solid rgba(198, 163, 74, .45); outline-offset: 2px }
 
 .form-page-footer {
     display: flex;
@@ -1121,13 +1147,26 @@ a:focus-visible,
         gap: 5px
     }
     .step-nav-item {
+        flex-direction: column;
         min-height: 44px;
         justify-content: center;
+        gap: 2px;
         padding: 5px;
         border-color: rgba(255, 255, 255, .12);
         background: rgba(255, 255, 255, .035)
     }
     .step-nav-item>span:last-child {
+        display: grid;
+        width: 100%;
+        height: auto;
+        justify-items: center;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+        clip-path: none
+    }
+    .step-nav-item>span:last-child strong,
+    .step-nav-item>span:last-child small:not(.step-status) {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -1135,6 +1174,13 @@ a:focus-visible,
         clip: rect(0, 0, 0, 0);
         white-space: nowrap;
         clip-path: inset(50%)
+    }
+    .step-nav-item .step-status {
+        display: block;
+        width: 100%;
+        font-size: 8px;
+        line-height: 1.1;
+        text-align: center
     }
     .back-home {
         margin-top: 8px;
