@@ -109,30 +109,13 @@ svg {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: none;
-    transition: background-color .28s ease, border-color .28s ease, box-shadow .28s ease, backdrop-filter .28s ease
+    transition: background-color .28s ease, border-color .28s ease, box-shadow .28s ease
 }
 
 .site-header.is-scrolled {
-    background: transparent;
-    border-bottom-color: rgba(255, 255, 255, .13);
-    box-shadow: 0 8px 26px rgba(var(--navy-deep-rgb), .14)
-}
-
-.site-header::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: rgba(var(--navy-rgb), .9);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .28s ease
-}
-
-.site-header.is-scrolled::before {
-    opacity: 1
+    background: #fff;
+    border-bottom-color: rgba(23, 43, 77, .1);
+    box-shadow: 0 6px 20px rgba(var(--navy-deep-rgb), .1)
 }
 
 .header-inner,
@@ -156,12 +139,38 @@ svg {
     color: #fff
 }
 
-.brand-logo {
+.site-header.is-scrolled .brand {
+    color: var(--navy)
+}
+
+.site-header .brand-logo {
     display: block;
-    width: 76px;
-    height: 76px;
+    width: 98px;
+    height: 98px;
     object-fit: contain
 }
+
+.brand-logo-switcher {
+    position: relative;
+    display: block;
+    flex: 0 0 98px;
+    width: 98px;
+    height: 98px
+}
+
+.brand-logo-switcher .brand-logo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity .2s ease
+}
+
+.brand-logo-light { opacity: 1 }
+.brand-logo-original { opacity: 0 }
+
+.site-header.is-scrolled .brand-logo-light { opacity: 0 }
+.site-header.is-scrolled .brand-logo-original { opacity: 1 }
 
 .primary-nav {
     gap: 30px;
@@ -187,6 +196,22 @@ svg {
 }
 
 .site-header .primary-nav>a:not(.button):hover {
+    color: var(--gold-light)
+}
+
+.site-header.is-scrolled .primary-nav>a:not(.button) {
+    color: var(--navy)
+}
+
+.site-header.is-scrolled .primary-nav>a:not(.button):hover {
+    color: var(--gold-text)
+}
+
+.site-header.is-scrolled .primary-nav.is-open>a:not(.button) {
+    color: #fff
+}
+
+.site-header.is-scrolled .primary-nav.is-open>a:not(.button):hover {
     color: var(--gold-light)
 }
 
@@ -250,6 +275,16 @@ svg {
 
 .site-header:not(.is-scrolled) .menu-toggle span {
     background: #fff
+}
+
+.site-header.is-scrolled .menu-toggle {
+    border-color: rgba(23, 43, 77, .25);
+    background: #fff;
+    color: var(--navy)
+}
+
+.site-header.is-scrolled .menu-toggle span {
+    background: var(--navy)
 }
 
 .eyebrow {

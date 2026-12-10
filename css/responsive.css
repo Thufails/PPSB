@@ -39,9 +39,13 @@
     .site-header {
         height: 72px
     }
-    .brand-logo {
-        width: 66px;
-        height: 66px
+    .site-header .brand-logo,
+    .brand-logo-switcher {
+        width: 82px;
+        height: 82px
+    }
+    .brand-logo-switcher {
+        flex-basis: 82px
     }
     .brand-logo-footer {
         width: 98px;
@@ -104,8 +108,6 @@
         padding: 24px max(24px, calc((100vw - 620px) / 2));
         background: var(--navy);
         color: #fff;
-        -webkit-backdrop-filter: blur(14px);
-        backdrop-filter: blur(14px);
         visibility: hidden;
         opacity: 0;
         transform: translateY(-8px);
@@ -853,9 +855,13 @@ h2,
     .primary-nav {
         font-size: 18px
     }
-    .brand-logo {
-        width: 64px;
-        height: 64px
+    .site-header .brand-logo,
+    .brand-logo-switcher {
+        width: 80px;
+        height: 80px
+    }
+    .brand-logo-switcher {
+        flex-basis: 80px
     }
     .brand-logo-footer {
         width: 90px;

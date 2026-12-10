@@ -25,12 +25,14 @@
     if (url.origin !== window.location.origin) return null;
     const path = url.pathname.replace(/\/+$/, '') || '/';
     if (path.endsWith('/pendaftaran.html')) return 'registration';
+    if (path.endsWith('/pmb.html')) return 'pmb';
     if (path.endsWith('/index.html') || path === '/') return 'landing';
     return null;
   };
 
   const pageUrl = (page) => {
     if (page === 'registration') return new URL('pendaftaran.html', window.location.href).href;
+    if (page === 'pmb') return new URL('pmb.html', window.location.href).href;
     if (page === 'landing') return new URL('index.html', window.location.href).href;
     return '';
   };
@@ -44,7 +46,7 @@
       // Page entry animations still work without sessionStorage.
     }
     const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-    return currentPage === 'registration' || targetPage === currentPage || navigationType === 'back_forward';
+    return currentPage === 'registration' || currentPage === 'pmb' || targetPage === currentPage || navigationType === 'back_forward';
   };
 
   if (!reducedMotion.matches && shouldAnimateLandingEntry()) {
@@ -53,7 +55,7 @@
 
   window.addEventListener('pageshow', (event) => {
     if (reducedMotion.matches || !event.persisted) return;
-    body.classList.remove('page-exiting', 'page-exiting-to-landing', 'page-exiting-to-registration');
+    body.classList.remove('page-exiting', 'page-exiting-to-landing', 'page-exiting-to-registration', 'page-exiting-to-pmb');
     body.classList.remove('page-transition-entry');
     window.requestAnimationFrame(() => body.classList.add('page-transition-entry'));
   });
@@ -65,6 +67,9 @@
     const destination = pageFromUrl(new URL(event.activation.destination.url));
     if (currentPage === 'landing' && destination === 'registration') event.viewTransition.types.add('landing-to-registration');
     if (currentPage === 'registration' && destination === 'landing') event.viewTransition.types.add('registration-to-landing');
+    if (currentPage === 'landing' && destination === 'pmb') event.viewTransition.types.add('landing-to-pmb');
+    if (currentPage === 'pmb' && destination === 'landing') event.viewTransition.types.add('pmb-to-landing');
+    if (currentPage === 'pmb' && destination === 'registration') event.viewTransition.types.add('pmb-to-registration');
   });
 
   if (reducedMotion.matches || hasNativeCrossDocumentTransition) return;
@@ -86,7 +91,7 @@
     }
 
     body.classList.add('page-exiting');
-    body.classList.add(destinationPage === 'registration' ? 'page-exiting-to-registration' : 'page-exiting-to-landing');
+    body.classList.add(`page-exiting-to-${destinationPage}`);
     window.setTimeout(() => window.location.assign(destinationUrl.href), exitDuration);
   });
 })();

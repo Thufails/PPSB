@@ -56,6 +56,24 @@ html:active-view-transition-type(registration-to-landing)::view-transition-new(r
     animation-name: ppsb-view-new-left;
 }
 
+html:active-view-transition-type(landing-to-pmb)::view-transition-old(root),
+html:active-view-transition-type(pmb-to-registration)::view-transition-old(root) {
+    animation-name: ppsb-view-old;
+}
+
+html:active-view-transition-type(landing-to-pmb)::view-transition-new(root),
+html:active-view-transition-type(pmb-to-registration)::view-transition-new(root) {
+    animation-name: ppsb-view-new;
+}
+
+html:active-view-transition-type(pmb-to-landing)::view-transition-old(root) {
+    animation-name: ppsb-view-old-right;
+}
+
+html:active-view-transition-type(pmb-to-landing)::view-transition-new(root) {
+    animation-name: ppsb-view-new-left;
+}
+
 @keyframes ppsb-view-old-right {
     to {
         opacity: 0;
@@ -83,15 +101,31 @@ body.page-exiting {
     will-change: opacity, transform;
 }
 
+body.page-exiting-to-landing {
+    opacity: 0;
+    transform: translateX(14px) scale(.997);
+}
+
+body.page-exiting-to-pmb,
 body.page-exiting-to-registration {
     opacity: 0;
     transform: translateX(-14px) scale(.997);
 }
 
-body.page-exiting-to-landing {
+body[data-page="pmb"].page-exiting-to-landing {
     opacity: 0;
     transform: translateX(14px) scale(.997);
 }
+
+body[data-page="pmb"].page-transition-entry .pmb-hero-copy,
+body[data-page="pmb"].page-transition-entry .pmb-hero-aside,
+body[data-page="pmb"].page-transition-entry .pmb-section-heading,
+body[data-page="pmb"].page-transition-entry .pmb-footer-intro {
+    animation: ppsb-entry-fade-up 440ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+body[data-page="pmb"].page-transition-entry .pmb-hero-aside { animation-delay: 90ms; }
+body[data-page="pmb"].page-transition-entry .pmb-section-heading { animation-delay: 120ms; }
 
 body[data-page="registration"].page-transition-entry .registration-brand {
     animation: ppsb-entry-fade-up 420ms cubic-bezier(.2, .7, .2, 1) both;
@@ -185,6 +219,11 @@ body[data-page="landing"].page-transition-entry .whatsapp-float {
     body.page-exiting {
         transition: none !important
     }
+    body.page-exiting-to-pmb,
+    body.page-exiting-to-registration {
+        opacity: 1 !important;
+        transform: none !important;
+    }
     body.page-transition-entry .registration-brand,
     body.page-transition-entry .aside-copy,
     body.page-transition-entry .step-nav-item,
@@ -196,5 +235,13 @@ body[data-page="landing"].page-transition-entry .whatsapp-float {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important
+    }
+    body.page-transition-entry .pmb-hero-copy,
+    body.page-transition-entry .pmb-hero-aside,
+    body.page-transition-entry .pmb-section-heading,
+    body.page-transition-entry .pmb-footer-intro {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
 }
