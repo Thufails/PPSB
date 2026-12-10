@@ -71,7 +71,7 @@
   });
 
   const revealTargets = document.querySelectorAll(
-    '.pmb-why-card, .pmb-intro-inner, .pmb-program-card, .pmb-stepper li, .pmb-document-list > div, .pmb-application-inner, .pmb-admission-info-inner',
+    '.pmb-centered-heading, .pmb-section-heading, .pmb-admin-heading, .pmb-form-heading, .pmb-why-card, .pmb-intro-inner, .pmb-program-card, .pmb-stepper li, .pmb-requirement-card, .pmb-official-form, .pmb-initial-form-wrap, .pmb-final-inner',
   );
   if ('IntersectionObserver' in window && !reduceMotion.matches) {
     document.body.classList.add('pmb-reveal-ready');

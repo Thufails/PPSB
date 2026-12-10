@@ -117,15 +117,38 @@ body[data-page="pmb"].page-exiting-to-landing {
     transform: translateX(14px) scale(.997);
 }
 
-body[data-page="pmb"].page-transition-entry .pmb-hero-copy,
-body[data-page="pmb"].page-transition-entry .pmb-hero-aside,
-body[data-page="pmb"].page-transition-entry .pmb-section-heading,
-body[data-page="pmb"].page-transition-entry .pmb-footer-intro {
-    animation: ppsb-entry-fade-up 440ms cubic-bezier(.2, .7, .2, 1) both;
+body[data-page="pmb"].page-transition-entry .site-header {
+    animation: pmb-entry-fade-up 460ms cubic-bezier(.2, .7, .2, 1) both;
 }
 
-body[data-page="pmb"].page-transition-entry .pmb-hero-aside { animation-delay: 90ms; }
-body[data-page="pmb"].page-transition-entry .pmb-section-heading { animation-delay: 120ms; }
+body[data-page="pmb"].page-transition-entry .pmb-hero {
+    animation: pmb-entry-fade-up 560ms cubic-bezier(.2, .7, .2, 1) 45ms both;
+}
+
+body[data-page="pmb"].page-transition-entry .pmb-hero-label,
+body[data-page="pmb"].page-transition-entry .pmb-hero h1,
+body[data-page="pmb"].page-transition-entry .pmb-hero-copy,
+body[data-page="pmb"].page-transition-entry .pmb-hero-actions,
+body[data-page="pmb"].page-transition-entry .pmb-hero-footnote {
+    animation: pmb-entry-fade-up 460ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+body[data-page="pmb"].page-transition-entry .pmb-hero-label { animation-delay: 100ms; }
+body[data-page="pmb"].page-transition-entry .pmb-hero h1 { animation-delay: 165ms; }
+body[data-page="pmb"].page-transition-entry .pmb-hero-copy { animation-delay: 275ms; }
+body[data-page="pmb"].page-transition-entry .pmb-hero-actions { animation-delay: 355ms; }
+body[data-page="pmb"].page-transition-entry .pmb-hero-footnote { animation-delay: 420ms; }
+
+@keyframes pmb-entry-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.995)
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+    }
+}
 
 body[data-page="registration"].page-transition-entry .registration-brand {
     animation: ppsb-entry-fade-up 420ms cubic-bezier(.2, .7, .2, 1) both;
@@ -236,10 +259,13 @@ body[data-page="landing"].page-transition-entry .whatsapp-float {
         opacity: 1 !important;
         transform: none !important
     }
-    body.page-transition-entry .pmb-hero-copy,
-    body.page-transition-entry .pmb-hero-aside,
-    body.page-transition-entry .pmb-section-heading,
-    body.page-transition-entry .pmb-footer-intro {
+    body[data-page="pmb"].page-transition-entry .site-header,
+    body[data-page="pmb"].page-transition-entry .pmb-hero,
+    body[data-page="pmb"].page-transition-entry .pmb-hero-label,
+    body[data-page="pmb"].page-transition-entry .pmb-hero h1,
+    body[data-page="pmb"].page-transition-entry .pmb-hero-copy,
+    body[data-page="pmb"].page-transition-entry .pmb-hero-actions,
+    body[data-page="pmb"].page-transition-entry .pmb-hero-footnote {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;

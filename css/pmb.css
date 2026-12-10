@@ -154,6 +154,19 @@ body[data-page="pmb"] .section-pad { padding-block: 64px; }
 
 .pmb-reveal-ready .pmb-reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
 .pmb-reveal-ready .pmb-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.pmb-reveal-ready .pmb-why-card.pmb-reveal.is-visible:hover,
+.pmb-reveal-ready .pmb-program-card.pmb-reveal.is-visible:hover { transform: translateY(-4px); }
+.pmb-reveal-ready .pmb-why-grid .pmb-reveal:nth-child(2),
+.pmb-reveal-ready .pmb-program-grid .pmb-reveal:nth-child(2) { transition-delay: 70ms; }
+.pmb-reveal-ready .pmb-why-grid .pmb-reveal:nth-child(3),
+.pmb-reveal-ready .pmb-program-grid .pmb-reveal:nth-child(3) { transition-delay: 140ms; }
+.pmb-reveal-ready .pmb-stepper .pmb-reveal:nth-child(2) { transition-delay: 55ms; }
+.pmb-reveal-ready .pmb-stepper .pmb-reveal:nth-child(3) { transition-delay: 110ms; }
+.pmb-reveal-ready .pmb-stepper .pmb-reveal:nth-child(4) { transition-delay: 165ms; }
+.pmb-reveal-ready .pmb-stepper .pmb-reveal:nth-child(5) { transition-delay: 220ms; }
+.pmb-reveal-ready .pmb-stepper .pmb-reveal:nth-child(6) { transition-delay: 275ms; }
+.pmb-reveal-ready .pmb-stepper .pmb-reveal:nth-child(7) { transition-delay: 330ms; }
+.pmb-reveal-ready .pmb-requirements-grid .pmb-reveal:nth-child(2) { transition-delay: 80ms; }
 
 @media (max-width: 1050px) {
     .pmb-why-grid, .pmb-program-grid { gap: 12px; }
