@@ -118,47 +118,13 @@ Desain memakai gaya editorial institusional dengan warna PPSB:
 
 Logo sumber tetap tersedia di <code>assets/images/logo-ppsb.jpg</code>. Varian PNG transparan dipakai pada halaman, sedangkan logo terang digunakan di atas permukaan navy dan foto gelap.
 
-## Struktur proyek
-
-<pre><code>PPSB/
-├── assets/
-│   ├── images/
-│   │   ├── favicon-32.png
-│   │   ├── favicon-48.png
-│   │   ├── logo-ppsb.jpg
-│   │   ├── logo-ppsb-transparent.png
-│   │   ├── logo-ppsb-light.png
-│   │   ├── fasilitas-pusat-kegiatan-studi.png
-│   │   ├── fasilitas-asrama-pembinaan.jpg
-│   │   └── fasilitas-lingkungan-asri.jpg
-│   └── references/
-│       └── flyer-ppsb.jpeg
-├── css/
-│   ├── style.css
-│   ├── responsive.css
-│   ├── pmb.css
-│   ├── registration.css
-│   └── page-transition.css
-├── js/
-│   ├── main.js
-│   ├── pmb.js
-│   ├── registration.js
-│   └── page-transition.js
-├── index.html
-├── pmb.html
-├── pendaftaran.html
-├── PRD-Landing-Page-PPSB.docx
-├── PRD_Halaman_PMB_PPSB.docx
-├── PRD_Halaman_Pendaftaran_PPSB.docx
-└── README.md</code></pre>
-
 ## Catatan pengembangan
 
 - Perubahan halaman PMB berada di <code>pmb.html</code>, <code>css/pmb.css</code>, dan <code>js/pmb.js</code>.
 - Gaya bersama dan landing page berada di <code>css/style.css</code> serta <code>css/responsive.css</code>.
 - Formulir pendaftaran menggunakan <code>css/registration.css</code> dan <code>js/registration.js</code>.
 - Jangan mengisi endpoint atau kebijakan penerimaan yang belum dikonfirmasi.
-- Tautan Google Form PMB dapat diisi setelah URL resmi tersedia.
+- Tautan Google Form PMB sudah tersedia pada section formulir dan dapat diperbarui jika URL resmi berubah.
 
 ---
 
