@@ -2,6 +2,7 @@
   const menuButton = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('.primary-nav');
   const siteHeader = document.querySelector('.site-header');
+  const brandLink = siteHeader?.querySelector('.brand[href="#top"]');
   const hero = document.querySelector('.hero');
 
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -85,6 +86,11 @@
   });
 
   navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  brandLink?.addEventListener('click', (event) => {
+    event.preventDefault();
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeMenu();
   });
