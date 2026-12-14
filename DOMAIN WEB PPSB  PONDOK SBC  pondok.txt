@@ -4,3 +4,5 @@ email : abahc4mp3x@gmail.com
 pw : Haverous22#
 
 dns via / nameserver via cloudflare akun peuba
+
+migrasi domain -> ke email kantor
