@@ -737,56 +737,6 @@ h1 em {
     margin-top: 39px
 }
 
-.learning-section .section-heading {
-    max-width: 800px
-}
-
-.heading-description {
-    margin: 18px 0 0;
-    color: var(--muted);
-    font-size: 14px
-}
-
-.learning-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px
-}
-
-.learning-card {
-    min-height: 225px;
-    position: relative;
-    padding: 24px 27px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    background: var(--card-background);
-    transition: background .25s
-}
-
-.learning-card:hover {
-    background: var(--background-primary)
-}
-
-.learning-feature {
-    background: var(--card-background)
-}
-
-.learning-wide {
-    grid-column: span 2
-}
-
-.learning-card h3 {
-    margin: 39px 0 6px;
-    font-size: 22px
-}
-
-.learning-card p {
-    max-width: 260px;
-    margin: 0;
-    color: var(--muted);
-    font-size: 12px
-}
-
 .outcomes-section {
     padding: 88px 0 20px;
     background: linear-gradient(135deg, var(--navy), var(--blue))

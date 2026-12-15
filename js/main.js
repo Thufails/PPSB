@@ -106,7 +106,7 @@
   }));
 
   const revealTargets = document.querySelectorAll(
-    '.intro-grid, .intro-ribbon, .timeline-item, .learning-card, .outcome-list article, .requirements-list li, .scholarship-emblem, .scholarship-copy, .facility-card, .faq-list details',
+    '.intro-grid, .intro-ribbon, .timeline-item, .outcome-list article, .requirements-list li, .scholarship-emblem, .scholarship-copy, .facility-card, .faq-list details',
   );
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const revealObserver = new IntersectionObserver((entries, observer) => {

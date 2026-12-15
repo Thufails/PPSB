@@ -192,15 +192,6 @@
     .timeline-content>p:not(.timeline-duration) {
         font-size: 12px
     }
-    .learning-grid {
-        grid-template-columns: repeat(2, 1fr)
-    }
-    .learning-wide {
-        grid-column: span 1
-    }
-    .learning-card {
-        min-height: 205px
-    }
     .outcomes-layout {
         grid-template-columns: .85fr 1.15fr;
         gap: 38px
@@ -336,9 +327,6 @@
     .section-heading h2 {
         font-size: 40px
     }
-    .heading-description {
-        font-size: 13px
-    }
     .timeline {
         display: block;
         padding-top: 6px
@@ -374,20 +362,6 @@
     }
     .container-note {
         margin-top: 6px
-    }
-    .learning-grid {
-        grid-template-columns: 1fr 1fr
-    }
-    .learning-card {
-        min-height: 185px;
-        padding: 17px 15px
-    }
-    .learning-card h3 {
-        margin-top: 39px;
-        font-size: 18px
-    }
-    .learning-card p {
-        font-size: 11px
     }
     .outcomes-layout,
     .requirements-layout,
@@ -597,7 +571,6 @@ h2,
 }
 .intro-text,
 .heading-split>p,
-.heading-description,
 .outcomes-intro,
 .requirements-heading>p:not(.eyebrow),
 .scholarship-copy .lead {
@@ -638,24 +611,6 @@ h2,
 }
 .fine-print {
     font-size: 13px;
-    line-height: 1.65
-}
-.learning-card {
-    min-height: 190px;
-    padding: 27px 29px
-}
-.learning-feature {
-    border-top: 3px solid var(--gold);
-    background: var(--card-background)
-}
-.learning-card h3 {
-    margin: 14px 0 10px;
-    font-size: 25px;
-    font-weight: 700
-}
-.learning-card p {
-    max-width: 310px;
-    font-size: 16px;
     line-height: 1.65
 }
 .outcomes-section {
@@ -850,7 +805,6 @@ h2,
     .intro-text .lead,
     .lead,
     .heading-split>p,
-    .heading-description,
     .outcomes-intro,
     .requirements-heading>p:not(.eyebrow),
     .scholarship-copy .lead {
@@ -871,21 +825,6 @@ h2,
     }
     .timeline-content>p:not(.timeline-duration) {
         font-size: 15px
-    }
-    .learning-grid {
-        grid-template-columns: 1fr 1fr
-    }
-    .learning-card {
-        min-height: 164px;
-        padding: 19px 16px
-    }
-    .learning-card h3 {
-        margin: 9px 0 8px;
-        font-size: 20px
-    }
-    .learning-card p {
-        font-size: 14px;
-        line-height: 1.55
     }
     .outcome-list article {
         padding: 17px 0
@@ -951,26 +890,6 @@ h2,
 }
 
 /* Reusable card rhythm and low-key interaction states */
-.learning-grid {
-    grid-auto-rows: 1fr;
-    align-items: stretch
-}
-.learning-card,
-.learning-card.learning-wide {
-    grid-column: auto;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    border-color: var(--line);
-    transition: transform .24s ease, box-shadow .24s ease, background-color .24s ease
-}
-.learning-card h3 {
-    margin-top: 14px
-}
-.learning-card p {
-    margin-bottom: 0
-}
 .facility-grid {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     align-items: stretch
@@ -1027,15 +946,10 @@ h2,
     transition: transform .24s ease, background-color .24s ease
 }
 @media(hover:hover) {
-    .learning-card:hover,
     .facility-card:hover,
     .benefit-list div:hover {
         transform: translateY(-3px);
         box-shadow: 0 12px 28px rgba(var(--navy-rgb), .1)
-    }
-    .learning-card:hover {
-        background: var(--card-background);
-        border-color: var(--gold)
     }
     .facility-card:hover {
         border-color: var(--gold)
@@ -1055,7 +969,6 @@ h2,
         box-shadow: 0 7px 18px rgba(23, 43, 77, .14)
     }
 }
-.reveal-ready .learning-card,
 .reveal-ready .facility-card {
     transition: opacity .55s ease, transform .35s ease, box-shadow .35s ease, border-color .35s ease, background-color .35s ease
 }
@@ -1119,22 +1032,13 @@ h2,
         transform: translateY(0)
     }
 }
-.learning-grid .learning-card:nth-child(2).reveal,
 .facility-grid .facility-card:nth-child(2).reveal {
     transition-delay: .04s
 }
-.learning-grid .learning-card:nth-child(3).reveal,
 .facility-grid .facility-card:nth-child(3).reveal {
     transition-delay: .08s
 }
-.learning-grid .learning-card:nth-child(4).reveal {
-    transition-delay: .04s
-}
-.learning-grid .learning-card:nth-child(5).reveal {
-    transition-delay: .08s
-}
 @media(prefers-reduced-motion:reduce) {
-    .learning-card,
     .facility-card,
     .benefit-list div,
     .outcome-list article,
@@ -1143,7 +1047,6 @@ h2,
         transition: none;
         animation: none
     }
-    .learning-card:hover,
     .facility-card:hover,
     .benefit-list div:hover,
     .outcome-list article:hover,
@@ -1262,42 +1165,3 @@ h2,
     }
 }
 
-/* Subject icons stay secondary to each learning card's title and copy. */
-.learning-card {
-    position: relative;
-}
-.learning-card .learning-icon {
-    position: absolute;
-    top: 24px;
-    right: 27px;
-    width: 32px;
-    height: 32px;
-    color: var(--gold-text);
-    transition: color .24s ease, transform .24s ease;
-    pointer-events: none;
-}
-.learning-card h3 {
-    margin: auto 0 10px;
-}
-@media(max-width:560px) {
-    .learning-card .learning-icon {
-        top: 17px;
-        right: 16px;
-        width: 26px;
-        height: 26px;
-    }
-}
-@media(hover:hover) {
-    .learning-card:hover .learning-icon {
-        color: var(--gold);
-        transform: translateY(-2px);
-    }
-}
-@media(prefers-reduced-motion:reduce) {
-    .learning-card .learning-icon {
-        transition: none;
-    }
-    .learning-card:hover .learning-icon {
-        transform: none;
-    }
-}

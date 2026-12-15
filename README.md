@@ -7,10 +7,13 @@ Website menggunakan HTML, CSS, dan Vanilla JavaScript tanpa framework atau prose
 ## Halaman publik
 
 - [Beranda PPSB](https://pondoksbc.com/) — profil, program pembinaan, persyaratan, fasilitas, FAQ, dan kontak.
+- `program.html` — halaman lokal baru untuk enam bidang pembelajaran; belum dipublikasikan ke production.
 - [Informasi PMB](https://pondoksbc.com/pmb.html) — informasi penerimaan, tujuh tahap pendaftaran, persyaratan, dan jalur pendaftaran.
 - [Formulir pendaftaran](https://pondoksbc.com/pendaftaran.html) — formulir multi-step calon santri.
 
-Alamat produksi menggunakan domain `pondoksbc.com`. Halaman PMB dan formulir menggunakan tautan HTML statis dengan ekstensi `.html`.
+Alamat produksi menggunakan domain `pondoksbc.com`. Halaman Program, PMB, dan formulir menggunakan tautan HTML statis dengan ekstensi `.html`.
+
+Navbar berisi Home, Profil, Program, Kurikulum, Kontak, dan tombol gold **Daftar Sekarang** menuju PMB. Halaman Profil, Kurikulum, dan Kontak belum termasuk dalam implementasi saat ini.
 
 ## Alur pengunjung
 
@@ -21,7 +24,7 @@ Alamat produksi menggunakan domain `pondoksbc.com`. Halaman PMB dan formulir men
 
 ## Beranda
 
-Beranda memuat pengenalan PPSB, tahap pembinaan, enam bidang pembelajaran, peluang setelah pembinaan, persyaratan, beasiswa dan dukungan, fasilitas, FAQ, serta footer kontak. CTA kontak dan tombol WhatsApp mengarah ke kanal WhatsApp PPSB. Alamat footer membuka lokasi di Google Maps. CTA besar navy yang dahulu berada sebelum footer sudah dihapus; tombol WhatsApp mengambang tetap tersedia.
+Beranda memuat pengenalan PPSB, tahap pembinaan 24 bulan, peluang setelah pembinaan, persyaratan, beasiswa dan dukungan, fasilitas, FAQ, serta footer kontak. Enam bidang pembelajaran kini dibahas pada halaman Program terpisah. CTA kontak dan tombol WhatsApp mengarah ke kanal WhatsApp PPSB. Alamat footer membuka lokasi di Google Maps. CTA besar navy yang dahulu berada sebelum footer sudah dihapus; tombol WhatsApp mengambang tetap tersedia.
 
 Navbar memiliki menu mobile, logo yang berganti sesuai keadaan scroll, serta tombol kembali ke atas melalui logo. FAQ menggunakan accordion. Tautan media sosial pada footer ditampilkan sebagai ikon Instagram dan Facebook.
 
@@ -32,6 +35,10 @@ Halaman PMB memiliki bagian hero, keunggulan dan pengenalan PPSB, program, tahap
 Bagian formulir menautkan Google Form resmi yang diberikan oleh PPSB. Formulir data awal berisi nama lengkap, usia, asal kota, email, dan nomor WhatsApp. Setelah kelima isian valid, tombol **Daftar Via WhatsApp** membuka nomor PPSB dengan template pesan yang diisi otomatis dari data tersebut. Jalur ini membuka percakapan WhatsApp; tidak mengirim data ke database website.
 
 Konten biaya, jadwal, kuota, dan kebijakan penerimaan hanya boleh diperbarui setelah dikonfirmasi PPSB. Persyaratan yang ditampilkan mengikuti materi project dan tetap perlu dijaga agar selaras dengan kebijakan terbaru.
+
+## Halaman Program
+
+Halaman Program mengembangkan enam bidang pembelajaran—Diniyah, Manajerial, Bisnis, Multimedia, Leadership, dan Komunikasi—dengan nomor urut besar dan layout editorial vertikal. Deskripsi ringkas yang sudah ada dipertahankan. Rincian tujuan pembelajaran, ruang lingkup, dan kompetensi ditandai menunggu materi resmi PPSB; tidak diisi dengan silabus atau klaim buatan.
 
 ## Formulir pendaftaran
 
@@ -49,7 +56,7 @@ Animasi entrance dan reveal dibuat ringan serta menghormati preferensi `prefers-
 
 ## SEO dasar
 
-Beranda dan PMB menyediakan judul, deskripsi, dan metadata Open Graph; halaman formulir menyediakan judul dan deskripsi. Sitemap tersedia di [sitemap.xml](https://pondoksbc.com/sitemap.xml) dan saat ini memuat beranda, PMB, serta formulir pendaftaran. Setelah ada perubahan URL atau penambahan halaman publik, sitemap perlu diperbarui dan dapat dikirim ulang melalui Google Search Console.
+Halaman publik menyediakan judul dan deskripsi; beranda, Program, dan PMB juga memiliki metadata Open Graph. File lokal [sitemap.xml](sitemap.xml) disiapkan dengan URL beranda, Program, PMB, serta formulir pendaftaran. Perubahan halaman Program ini belum dipublikasikan ke production; setelah deployment, sitemap production perlu diperbarui dan dapat dikirim ulang melalui Google Search Console.
 
 ## Menjalankan secara lokal
 

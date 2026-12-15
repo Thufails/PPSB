@@ -1,0 +1,220 @@
+/* Program page: editorial expansion of the six learning fields. */
+
+body[data-page="program"] .site-header .primary-nav>a[aria-current="page"] {
+    color: var(--gold-light);
+}
+
+body[data-page="program"] .site-header.is-scrolled .primary-nav>a[aria-current="page"] {
+    color: var(--gold-text);
+}
+
+.program-hero {
+    min-height: 392px;
+    display: grid;
+    align-items: end;
+    padding: calc(var(--navbar-height) + 68px) 0 70px;
+    text-align: center;
+}
+
+.program-hero-inner {
+    max-width: 860px;
+    margin-inline: auto;
+}
+
+.program-hero .eyebrow {
+    margin-bottom: 14px;
+    color: var(--gold-light);
+}
+
+.program-hero h1 {
+    max-width: 840px;
+    margin: 0 auto;
+    color: #fff;
+    font-family: var(--display);
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    line-height: 1.08;
+}
+
+.program-hero h1 em {
+    color: var(--gold-light);
+    font-style: normal;
+}
+
+.program-hero-inner>p:last-child {
+    max-width: 600px;
+    margin: 20px auto 0;
+    color: rgba(255, 255, 255, .8);
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.65;
+}
+
+.program-disciplines-section {
+    padding: 52px 0 78px;
+    background: var(--background-primary);
+}
+
+.program-detail-intro {
+    max-width: 740px;
+    margin: 0 auto 25px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.program-discipline {
+    display: grid;
+    grid-template-columns: 118px minmax(220px, .92fr) minmax(350px, 1.25fr);
+    align-items: center;
+    gap: 28px;
+    padding: 34px 12px;
+    border-top: 1px solid var(--line);
+}
+
+.program-discipline:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.program-discipline-number {
+    color: rgba(141, 107, 33, .42);
+    font-family: var(--display);
+    font-size: clamp(64px, 7vw, 94px);
+    font-weight: 800;
+    letter-spacing: -.08em;
+    line-height: .95;
+}
+
+.program-discipline-index {
+    margin: 0 0 7px;
+    color: var(--gold-text);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.program-discipline-summary h2 {
+    margin: 0;
+    color: var(--navy);
+    font-family: var(--display);
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+}
+
+.program-discipline-summary>p:last-child {
+    max-width: 350px;
+    margin: 11px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.program-detail-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.program-detail-list>div {
+    min-width: 0;
+    padding-left: 14px;
+    border-left: 2px solid rgba(198, 163, 74, .55);
+}
+
+.program-detail-list dt {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.program-detail-list dd {
+    margin: 7px 0 0;
+    color: #7d8794;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.program-reveal-ready .program-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .52s ease, transform .52s ease;
+}
+
+.program-reveal-ready .program-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 980px) {
+    .program-discipline {
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 16px 24px;
+    }
+    .program-detail-list {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 640px) {
+    .program-hero {
+        min-height: 0;
+        padding: calc(72px + 58px) 0 56px;
+    }
+    .program-hero h1 {
+        font-size: clamp(39px, 11vw, 54px);
+        line-height: 1.1;
+    }
+    .program-hero-inner>p:last-child {
+        margin-top: 16px;
+        font-size: 15px;
+    }
+    .program-disciplines-section {
+        padding: 40px 0 54px;
+    }
+    .program-detail-intro {
+        margin-bottom: 18px;
+        font-size: 13px;
+        text-align: left;
+    }
+    .program-discipline {
+        grid-template-columns: 58px minmax(0, 1fr);
+        gap: 17px 14px;
+        padding: 25px 0;
+    }
+    .program-discipline-number {
+        align-self: start;
+        padding-top: 4px;
+        font-size: 48px;
+    }
+    .program-discipline-summary h2 {
+        font-size: 25px;
+    }
+    .program-discipline-summary>p:last-child {
+        margin-top: 8px;
+        font-size: 14px;
+    }
+    .program-detail-list {
+        grid-column: 2;
+        grid-template-columns: 1fr;
+        gap: 11px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+    }
+    .program-detail-list>div {
+        padding-left: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .program-reveal-ready .program-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
