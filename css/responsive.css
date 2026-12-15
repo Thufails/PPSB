@@ -12,7 +12,6 @@
         gap: 55px
     }
     .outcomes-layout,
-    .requirements-layout,
     .scholarship-layout,
     .faq-layout {
         gap: 60px
@@ -161,7 +160,6 @@
     }
     .intro-grid h2,
     .outcomes-layout h2,
-    .requirements-heading h2,
     .scholarship-copy h2,
     .faq-layout h2 {
         font-size: 40px
@@ -193,10 +191,6 @@
         font-size: 12px
     }
     .outcomes-layout {
-        grid-template-columns: .85fr 1.15fr;
-        gap: 38px
-    }
-    .requirements-layout {
         grid-template-columns: .85fr 1.15fr;
         gap: 38px
     }
@@ -364,13 +358,11 @@
         margin-top: 6px
     }
     .outcomes-layout,
-    .requirements-layout,
     .scholarship-layout,
     .faq-layout {
         display: block
     }
     .outcomes-layout h2,
-    .requirements-heading h2,
     .scholarship-copy h2,
     .faq-layout h2 {
         font-size: 41px
@@ -394,23 +386,6 @@
     }
     .outcome-note {
         margin-top: 30px
-    }
-    .requirements-heading>p:not(.eyebrow) {
-        font-size: 13px
-    }
-    .requirements-list {
-        margin-top: 38px
-    }
-    .requirements-list li {
-        grid-template-columns: 30px 1fr 22px;
-        gap: 9px;
-        padding: 16px 0
-    }
-    .requirements-list strong {
-        font-size: 13px
-    }
-    .requirements-list small {
-        font-size: 10px
     }
     .scholarship-emblem {
         width: 180px;
@@ -554,7 +529,6 @@ h2 em {
 h2,
 .intro-grid h2,
 .outcomes-layout h2,
-.requirements-heading h2,
 .scholarship-copy h2,
 .faq-layout h2 {
     max-width: 720px;
@@ -564,7 +538,6 @@ h2,
 }
 .intro-grid h2,
 .outcomes-layout h2,
-.requirements-heading h2,
 .scholarship-copy h2,
 .faq-layout h2 {
     font-size: clamp(42px, 4.2vw, 60px)
@@ -572,7 +545,6 @@ h2,
 .intro-text,
 .heading-split>p,
 .outcomes-intro,
-.requirements-heading>p:not(.eyebrow),
 .scholarship-copy .lead {
     font-size: 17px;
     line-height: 1.75
@@ -631,17 +603,6 @@ h2,
 }
 .outcome-note {
     font-size: 13px
-}
-.requirements-list li {
-    grid-template-columns: 1fr;
-    padding: 19px 0
-}
-.requirements-list strong {
-    font-size: 17px
-}
-.requirements-list small {
-    font-size: 14px;
-    line-height: 1.5
 }
 .scholarship-emblem {
     width: auto;
@@ -736,7 +697,6 @@ h2,
     }
     .intro-grid h2,
     .outcomes-layout h2,
-    .requirements-heading h2,
     .scholarship-copy h2,
     .faq-layout h2 {
         font-size: clamp(42px, 6vw, 56px)
@@ -795,7 +755,6 @@ h2,
     h2,
     .intro-grid h2,
     .outcomes-layout h2,
-    .requirements-heading h2,
     .scholarship-copy h2,
     .faq-layout h2 {
         font-size: clamp(38px, 10vw, 46px);
@@ -806,7 +765,6 @@ h2,
     .lead,
     .heading-split>p,
     .outcomes-intro,
-    .requirements-heading>p:not(.eyebrow),
     .scholarship-copy .lead {
         font-size: 16px
     }
@@ -833,12 +791,6 @@ h2,
         font-size: 19px
     }
     .outcome-list p {
-        font-size: 14px
-    }
-    .requirements-list strong {
-        font-size: 16px
-    }
-    .requirements-list small {
         font-size: 14px
     }
     .scholarship-emblem {
