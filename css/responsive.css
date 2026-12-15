@@ -234,22 +234,6 @@
         grid-template-columns: .75fr 1.25fr;
         gap: 42px
     }
-    .cta-layout {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 30px
-    }
-    .cta-section {
-        padding: 64px 0
-    }
-    .cta-actions {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center
-    }
-    .cta-actions .cta-period {
-        flex-basis: 100%
-    }
     .footer-top {
         grid-template-columns: 1fr 1fr;
         gap: 26px 32px;
@@ -500,25 +484,6 @@
     .faq-list details p {
         font-size: 12px
     }
-    .cta-layout h2 {
-        font-size: 43px
-    }
-    .cta-layout>div:first-child>p:last-child {
-        font-size: 13px
-    }
-    .cta-actions {
-        flex-direction: column;
-        align-items: stretch
-    }
-    .cta-actions .button {
-        min-height: 57px;
-        padding: 0 14px;
-        font-size: 12px;
-        gap: 10px
-    }
-    .cta-actions>span {
-        padding: 0
-    }
     .footer-top {
         grid-template-columns: 1fr;
         gap: 18px;
@@ -617,8 +582,7 @@ h2,
 .outcomes-layout h2,
 .requirements-heading h2,
 .scholarship-copy h2,
-.faq-layout h2,
-.cta-layout h2 {
+.faq-layout h2 {
     max-width: 720px;
     font-size: clamp(40px, 4.5vw, 64px);
     line-height: 1.12;
@@ -628,8 +592,7 @@ h2,
 .outcomes-layout h2,
 .requirements-heading h2,
 .scholarship-copy h2,
-.faq-layout h2,
-.cta-layout h2 {
+.faq-layout h2 {
     font-size: clamp(42px, 4.2vw, 60px)
 }
 .intro-text,
@@ -637,8 +600,7 @@ h2,
 .heading-description,
 .outcomes-intro,
 .requirements-heading>p:not(.eyebrow),
-.scholarship-copy .lead,
-.cta-layout>div:first-child>p:last-child {
+.scholarship-copy .lead {
     font-size: 17px;
     line-height: 1.75
 }
@@ -793,18 +755,6 @@ h2,
     left: 6px;
     width: 10px
 }
-.cta-section {
-    background: var(--navy)
-}
-.cta-layout h2 {
-    font-size: clamp(44px, 4.8vw, 66px)
-}
-.cta-actions>span {
-    font-size: 14px
-}
-.cta-actions .cta-period {
-    font-size: 13px
-}
 .footer-motto {
     font-size: 23px;
     font-weight: 600
@@ -833,8 +783,7 @@ h2,
     .outcomes-layout h2,
     .requirements-heading h2,
     .scholarship-copy h2,
-    .faq-layout h2,
-    .cta-layout h2 {
+    .faq-layout h2 {
         font-size: clamp(42px, 6vw, 56px)
     }
     .intro-text {
@@ -893,8 +842,7 @@ h2,
     .outcomes-layout h2,
     .requirements-heading h2,
     .scholarship-copy h2,
-    .faq-layout h2,
-    .cta-layout h2 {
+    .faq-layout h2 {
         font-size: clamp(38px, 10vw, 46px);
         line-height: 1.12
     }
@@ -905,8 +853,7 @@ h2,
     .heading-description,
     .outcomes-intro,
     .requirements-heading>p:not(.eyebrow),
-    .scholarship-copy .lead,
-    .cta-layout>div:first-child>p:last-child {
+    .scholarship-copy .lead {
         font-size: 16px
     }
     .intro-ribbon {
@@ -986,14 +933,6 @@ h2,
     }
     .faq-aside {
         font-size: 15px
-    }
-    .cta-actions .button {
-        min-height: 56px;
-        font-size: 14px
-    }
-    .cta-actions>span,
-    .cta-actions .cta-period {
-        font-size: 13px
     }
     .footer-motto {
         font-size: 19px

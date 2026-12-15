@@ -62,7 +62,11 @@
     heading.style.removeProperty('min-height');
   };
 
-  playHeroEntrance();
+  if (document.documentElement.classList.contains('preloader-active')) {
+    document.addEventListener('ppsb:preloader-hidden', playHeroEntrance, { once: true });
+  } else {
+    playHeroEntrance();
+  }
 
   const closeMenu = () => {
     menuButton?.setAttribute('aria-expanded', 'false');

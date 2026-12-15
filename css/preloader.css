@@ -1,0 +1,126 @@
+/* Shared PPSB page preloader. The solid overlay covers content without hiding
+   it, so pages remain usable if the preloader script cannot run. */
+.site-preloader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    place-items: center;
+    padding: 24px;
+    overflow: auto;
+    color: #fffaf0;
+    background: #172b4d;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 450ms cubic-bezier(.22, .72, .22, 1), visibility 450ms;
+}
+
+html.preloader-active .site-preloader {
+    display: grid;
+}
+
+.site-preloader__content {
+    display: flex;
+    width: min(100%, 420px);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.site-preloader__logo-frame {
+    position: relative;
+    width: min(220px, 58vw);
+    height: 92px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    animation: ppsb-preloader-logo-in 620ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.site-preloader__logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+}
+
+.site-preloader__name,
+.site-preloader__tagline,
+.site-preloader__message {
+    margin: 0;
+}
+
+.site-preloader__name {
+    color: #fffaf0;
+    font-family: Manrope, "DM Sans", sans-serif;
+    font-size: clamp(1.25rem, 4vw, 1.55rem);
+    font-weight: 800;
+    letter-spacing: .14em;
+    line-height: 1.25;
+    animation: ppsb-preloader-text-in 480ms 100ms both;
+}
+
+.site-preloader__tagline {
+    margin-top: 8px;
+    color: rgba(255, 250, 240, .84);
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(.88rem, 2.8vw, 1rem);
+    line-height: 1.5;
+    animation: ppsb-preloader-text-in 480ms 180ms both;
+}
+
+.site-preloader__spinner {
+    width: 30px;
+    height: 30px;
+    margin-top: 28px;
+    border: 3px solid rgba(201, 166, 70, .25);
+    border-top-color: #c9a646;
+    border-radius: 50%;
+    animation: ppsb-preloader-spin 850ms linear infinite;
+}
+
+.site-preloader__message {
+    margin-top: 12px;
+    color: rgba(255, 250, 240, .72);
+    font-family: "DM Sans", sans-serif;
+    font-size: .82rem;
+    letter-spacing: .025em;
+    animation: ppsb-preloader-text-in 480ms 300ms both;
+}
+
+html.preloader-leaving .site-preloader {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@keyframes ppsb-preloader-logo-in {
+    from { opacity: 0; transform: translateY(8px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ppsb-preloader-text-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ppsb-preloader-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-preloader,
+    .site-preloader__logo-frame,
+    .site-preloader__name,
+    .site-preloader__tagline,
+    .site-preloader__spinner,
+    .site-preloader__message {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

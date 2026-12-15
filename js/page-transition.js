@@ -50,7 +50,12 @@
   };
 
   if (!reducedMotion.matches && shouldAnimateLandingEntry()) {
-    body.classList.add('page-transition-entry');
+    const startEntryAnimation = () => body.classList.add('page-transition-entry');
+    if (document.documentElement.classList.contains('preloader-active')) {
+      document.addEventListener('ppsb:preloader-hidden', startEntryAnimation, { once: true });
+    } else {
+      startEntryAnimation();
+    }
   }
 
   window.addEventListener('pageshow', (event) => {
