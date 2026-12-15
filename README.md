@@ -1,134 +1,75 @@
-<p align="center">
-  <img src="assets/images/logo-ppsb-transparent.png" alt="Logo Pondok Peradaban Sukses Berkah" width="170">
-</p>
+# Website Pondok Peradaban Sukses Berkah
 
-<h1 align="center">Pondok Peradaban Sukses Berkah</h1>
+Website publik PPSB untuk memperkenalkan lembaga dan program, menyajikan informasi penerimaan santri baru, serta mengarahkan calon santri dan wali ke kanal pendaftaran.
 
-<p align="center">
-  Website informasi PPSB untuk mengenal program pembinaan, penerimaan santri baru, dan proses pendaftaran.
-</p>
+Website menggunakan HTML, CSS, dan Vanilla JavaScript tanpa framework atau proses build.
 
-<p align="center">
-  <strong>HTML5</strong> &nbsp;·&nbsp;
-  <strong>CSS3</strong> &nbsp;·&nbsp;
-  <strong>Vanilla JavaScript</strong>
-</p>
+## Halaman publik
 
----
+- [Beranda PPSB](https://pondoksbc.com/) — profil, program pembinaan, persyaratan, fasilitas, FAQ, dan kontak.
+- [Informasi PMB](https://pondoksbc.com/pmb.html) — informasi penerimaan, tujuh tahap pendaftaran, persyaratan, dan jalur pendaftaran.
+- [Formulir pendaftaran](https://pondoksbc.com/pendaftaran.html) — formulir multi-step calon santri.
 
-## Tentang proyek
+Alamat produksi menggunakan domain `pondoksbc.com`. Halaman PMB dan formulir menggunakan tautan HTML statis dengan ekstensi `.html`.
 
-Website PPSB terdiri dari tiga halaman publik yang saling terhubung. Beranda memperkenalkan lembaga dan programnya, halaman PMB merangkum informasi penerimaan, dan halaman pendaftaran menyediakan formulir multi-step.
+## Alur pengunjung
 
-Project menggunakan HTML, CSS, dan JavaScript murni. Tidak ada framework, proses build, atau dependensi frontend yang perlu dipasang.
+1. Tombol **Daftar Sekarang** di navbar beranda membuka halaman PMB di tab baru. Tombol hero **Kenali program** menuju bagian program di beranda.
+2. Tombol hero PMB menggulir ke bagian formulir pada halaman yang sama.
+3. Bagian formulir PMB menyediakan tautan Google Form resmi. Calon santri juga dapat mengisi lima data awal untuk membuka WhatsApp dengan pesan yang sudah disusun dari isian tersebut.
+4. Halaman `pendaftaran.html` menyediakan formulir lima tahap terpisah dan tetap tersedia sebagai halaman mandiri; CTA PMB saat ini tidak mengarah langsung ke halaman tersebut.
 
-## Halaman
+## Beranda
 
-| Halaman | File | Isi |
-| --- | --- | --- |
-| Beranda | <code>index.html</code> | Pengenalan PPSB, program pembinaan, bidang pembelajaran, peluang, persyaratan, beasiswa, fasilitas, FAQ, dan CTA. |
-| Penerimaan Santri Baru | <code>pmb.html</code> | Keunggulan PPSB, program, alur penerimaan tujuh tahap, persyaratan, formulir data awal, dan CTA. |
-| Formulir pendaftaran | <code>pendaftaran.html</code> | Formulir calon santri lima tahap dengan validasi, unggah dokumen, review, dan konfirmasi. |
+Beranda memuat pengenalan PPSB, tahap pembinaan, enam bidang pembelajaran, peluang setelah pembinaan, persyaratan, beasiswa dan dukungan, fasilitas, FAQ, serta footer kontak. CTA kontak dan tombol WhatsApp mengarah ke kanal WhatsApp PPSB. Alamat footer membuka lokasi di Google Maps. CTA besar navy yang dahulu berada sebelum footer sudah dihapus; tombol WhatsApp mengambang tetap tersedia.
 
-### Alur menuju pendaftaran
+Navbar memiliki menu mobile, logo yang berganti sesuai keadaan scroll, serta tombol kembali ke atas melalui logo. FAQ menggunakan accordion. Tautan media sosial pada footer ditampilkan sebagai ikon Instagram dan Facebook.
 
-1. Pengunjung mengenal PPSB melalui beranda.
-2. Tombol penerimaan mengarah ke halaman PMB.
-3. Tombol pada hero PMB menuju section formulir di halaman yang sama.
-4. Data awal dapat diteruskan melalui tombol WhatsApp dengan pesan yang disusun dari isian formulir.
-5. Formulir lima tahap tersedia sebagai halaman terpisah untuk proses pendaftaran yang lebih lengkap.
+## Halaman PMB
 
-## Fitur utama
+Halaman PMB memiliki bagian hero, keunggulan dan pengenalan PPSB, program, tahapan pembinaan, timeline pendaftaran tujuh tahap, dua kartu persyaratan, formulir, CTA penutup, dan footer.
 
-### Beranda
+Bagian formulir menautkan Google Form resmi yang diberikan oleh PPSB. Formulir data awal berisi nama lengkap, usia, asal kota, email, dan nomor WhatsApp. Setelah kelima isian valid, tombol **Daftar Via WhatsApp** membuka nomor PPSB dengan template pesan yang diisi otomatis dari data tersebut. Jalur ini membuka percakapan WhatsApp; tidak mengirim data ke database website.
 
-- Hero fotografis dengan overlay dan transisi halus ke section berikutnya.
-- Logo navbar berganti dari varian terang ke warna asli ketika halaman di-scroll.
-- Navigasi responsif dan menu mobile.
-- Bagian program pembinaan, enam bidang pembelajaran, peluang, persyaratan, benefit, dan fasilitas.
-- Foto fasilitas PPSB, FAQ accordion, tombol kembali ke atas, dan tombol WhatsApp.
+Konten biaya, jadwal, kuota, dan kebijakan penerimaan hanya boleh diperbarui setelah dikonfirmasi PPSB. Persyaratan yang ditampilkan mengikuti materi project dan tetap perlu dijaga agar selaras dengan kebijakan terbaru.
 
-### Halaman PMB
+## Formulir pendaftaran
 
-- Informasi program pembinaan 24 bulan dalam tiga tahap.
-- Ringkasan enam bidang pembelajaran.
-- Timeline alur penerimaan dengan tujuh tahap.
-- Persyaratan calon santri dan dokumen administrasi.
-- Formulir awal dengan lima field: nama lengkap, usia, asal kota, email, dan WhatsApp.
-- Tombol Google Form tetap nonaktif sampai tautan resmi tersedia.
-- Tombol WhatsApp menyiapkan pesan berdasarkan informasi awal yang diisi.
+Formulir pada halaman tersendiri terdiri dari lima tahap: data calon santri, orang tua/wali, riwayat pendidikan, unggah dokumen, dan review/konfirmasi. Pengguna dapat membuka tahapan mana pun tanpa menyelesaikan tahap sebelumnya; data isian tetap ada saat berpindah tahap. Validasi kelengkapan dilakukan menyeluruh ketika formulir dikirim.
 
-### Formulir pendaftaran
+Unggahan dibatasi 5 MB per file. File yang dipilih tidak disimpan ke `localStorage` dan hanya tersedia selama halaman terbuka. Pilihan wilayah menggunakan Emsifa API.
 
-Formulir terdiri dari:
+Pengiriman formulir online belum aktif. Endpoint Google Apps Script pada konfigurasi frontend masih kosong, sehingga halaman tidak mengklaim data sudah tersimpan atau pendaftaran berhasil. Endpoint dan proses penyimpanan harus dikonfirmasi serta dikonfigurasi sebelum pengiriman online diaktifkan.
 
-1. Data diri calon santri.
-2. Data orang tua atau wali.
-3. Riwayat pendidikan.
-4. Unggah dokumen.
-5. Review dan konfirmasi.
+## Preloader dan animasi
 
-Tahap dapat dibuka bebas tanpa menghapus data. Kelengkapan divalidasi saat pengguna mengirim formulir. File yang dipilih tetap tersedia selama halaman terbuka, tetapi tidak disimpan ke localStorage. Ukuran maksimal setiap file adalah 5 MB.
+Preloader hanya ditampilkan pada kunjungan pertama ke beranda dalam satu sesi tab. Preloader menunggu minimal 1.500 ms dan event `window.load`, lalu menghilang dengan fade-out sekitar 450 ms. Penanda sesi mencegah preloader muncul lagi ketika pengunjung kembali ke beranda. PMB dan halaman formulir tidak menampilkan preloader.
 
-## Status integrasi formulir
+Animasi entrance dan reveal dibuat ringan serta menghormati preferensi `prefers-reduced-motion`.
 
-Frontend formulir memiliki titik konfigurasi Google Apps Script di <code>js/registration.js</code>, pada objek <code>CONFIG.appsScriptEndpoint</code>. Nilainya masih kosong sampai URL deployment dan kontrak respons backend tersedia.
+## SEO dasar
 
-Selama endpoint belum dikonfigurasi, formulir tidak mengirim atau menyimpan data secara online dan tidak menampilkan status pendaftaran berhasil. Nomor registrasi dan status sukses hanya ditampilkan setelah backend mengembalikan respons yang valid.
-
-Dropdown wilayah calon santri dan orang tua/wali menggunakan Emsifa API Wilayah Indonesia. Koneksi internet diperlukan untuk memuat daftar wilayah.
+Beranda dan PMB menyediakan judul, deskripsi, dan metadata Open Graph; halaman formulir menyediakan judul dan deskripsi. Sitemap tersedia di [sitemap.xml](https://pondoksbc.com/sitemap.xml) dan saat ini memuat beranda, PMB, serta formulir pendaftaran. Setelah ada perubahan URL atau penambahan halaman publik, sitemap perlu diperbarui dan dapat dikirim ulang melalui Google Search Console.
 
 ## Menjalankan secara lokal
 
-Tidak perlu instalasi paket. Jalankan server statis dari direktori project:
+Jalankan server statis dari direktori project:
 
-<pre><code>python -m http.server 8000</code></pre>
+```bash
+python -m http.server 8000
+```
 
-Lalu buka <code>http://localhost:8000</code> di browser. Halaman yang tersedia:
+Buka `http://localhost:8000/` di browser. API wilayah dan tautan layanan eksternal memerlukan koneksi internet.
 
-- <code>/index.html</code>
-- <code>/pmb.html</code>
-- <code>/pendaftaran.html</code>
+## Teknologi dan layanan eksternal
 
-Server lokal disarankan agar pemuatan API wilayah dan navigasi antarhalaman berjalan dengan baik.
+- HTML5, CSS3, dan Vanilla JavaScript.
+- Font DM Sans dan Manrope dengan fallback sans-serif.
+- Emsifa API Wilayah Indonesia untuk pilihan wilayah pada formulir.
+- Google Form resmi untuk jalur pendaftaran dari halaman PMB.
+- WhatsApp PPSB untuk kontak dan pesan awal dari formulir PMB.
+- Google Apps Script direncanakan sebagai endpoint pengiriman formulir multi-step, tetapi belum dikonfigurasi.
 
-## Teknologi dan interaksi
+## Catatan konten
 
-- **HTML5** — struktur semantik dan elemen formulir.
-- **CSS3** — design tokens, layout responsif, animasi, dan keadaan interaktif.
-- **Vanilla JavaScript** — navigasi, FAQ, animasi, validasi, multi-step form, preview file, serta penyusunan pesan WhatsApp.
-- **DM Sans dan Manrope** — tipografi halaman dengan fallback sans-serif.
-- **Emsifa API Wilayah Indonesia** — dropdown wilayah bertingkat.
-- **Google Apps Script** — titik integrasi backend yang menunggu konfigurasi.
-
-Transisi halaman dan animasi menghormati preferensi <code>prefers-reduced-motion</code>.
-
-## Identitas visual
-
-Desain memakai gaya editorial institusional dengan warna PPSB:
-
-| Token | Warna | Penggunaan |
-| --- | --- | --- |
-| Soft gray | <code>#F3F4F6</code> | Latar utama |
-| Putih | <code>#FFFFFF</code> | Latar sekunder dan card |
-| Navy | <code>#172B4D</code> | Identitas utama dan section gelap |
-| Gold | <code>#C6A34A</code> | Aksen dan penekanan |
-| Border | <code>#E1E4E8</code> | Garis pemisah dan tepi card |
-| Teks isi | <code>#596273</code> | Deskripsi dan informasi |
-
-Logo sumber tetap tersedia di <code>assets/images/logo-ppsb.jpg</code>. Varian PNG transparan dipakai pada halaman, sedangkan logo terang digunakan di atas permukaan navy dan foto gelap.
-
-## Catatan pengembangan
-
-- Perubahan halaman PMB berada di <code>pmb.html</code>, <code>css/pmb.css</code>, dan <code>js/pmb.js</code>.
-- Gaya bersama dan landing page berada di <code>css/style.css</code> serta <code>css/responsive.css</code>.
-- Formulir pendaftaran menggunakan <code>css/registration.css</code> dan <code>js/registration.js</code>.
-- Jangan mengisi endpoint atau kebijakan penerimaan yang belum dikonfirmasi.
-- Tautan Google Form PMB sudah tersedia pada section formulir dan dapat diperbarui jika URL resmi berubah.
-
----
-
-<p align="center">
-  <strong>Pondok Peradaban Sukses Berkah</strong><br>
-  Menumbuhkan ilmu, menyiapkan karya.
-</p>
+README dan source code mencatat perilaku website saat ini, bukan pengesahan kebijakan penerimaan. Informasi program, persyaratan, periode, biaya, kuota, dan kontak harus mengikuti konfirmasi terbaru dari PPSB.
