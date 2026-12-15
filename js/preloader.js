@@ -3,6 +3,16 @@
 
   const root = document.documentElement;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sessionMarker = 'ppsb-home-preloader-seen';
+
+  // Show the shared loader only on the first homepage visit in this tab session.
+  try {
+    if (window.sessionStorage.getItem(sessionMarker) === '1') return;
+    window.sessionStorage.setItem(sessionMarker, '1');
+  } catch {
+    // Continue with the first-visit loader when browser storage is unavailable.
+  }
+
   const minimumDisplayMs = 1500;
   const displayStartedAt = performance.now();
   let minimumDisplayMet = false;
