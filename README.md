@@ -44,21 +44,22 @@ Status perubahan lokal dan status deployment harus diperiksa terpisah. Perubahan
 ## Struktur project
 
 ```text
-assets/images/       Gambar, logo, ikon, dan aset visual
-css/                 Styling bersama dan khusus halaman
-js/                  Interaksi bersama dan khusus halaman
+assets/images/       Logo, favicon, foto fasilitas, program, dan pilar kurikulum
+assets/references/   Materi referensi visual
+css/                 Styling global dan khusus halaman
+js/                  Interaksi global dan khusus halaman
 index.html           Beranda PPSB
-program.html         Katalog program pembelajaran
+program.html         Katalog enam program dan modal detail
 kurikulum.html       Empat pilar kurikulum
-kontak.html          Informasi kontak dan lokasi
-pmb.html             Penerimaan santri baru
-pendaftaran.html     Formulir pendaftaran multi-step
-sitemap.xml          Daftar URL yang disiapkan untuk mesin pencari
-README.md            Panduan project
+kontak.html          Kontak dan lokasi
+pmb.html             Informasi penerimaan
+pendaftaran.html     Formulir multi-step
+sitemap.xml          URL untuk mesin pencari
+README.md            Panduan teknis dan status project
 PRD Projek Website PPSB.docx  Kebutuhan produk seluruh website
 ```
 
-File gaya dan script bersama mencakup `css/style.css`, `css/responsive.css`, `css/page-transition.css`, `js/main.js`, dan `js/page-transition.js`. Setiap halaman juga dapat memuat CSS atau JavaScript khusus.
+File bersama utama mencakup `css/style.css`, `css/responsive.css`, `css/page-transition.css`, `js/main.js`, dan `js/page-transition.js`. Preloader memakai `css/preloader.css` dan `js/preloader.js`; halaman lain memiliki aset CSS/JS khusus. PRD mencantumkan alur pengunjung dari beranda ke Program, Kurikulum, Kontak, PMB, dan formulir pendaftaran.
 
 ## Menjalankan secara lokal
 
@@ -73,4 +74,5 @@ Kemudian buka [http://localhost:8000/](http://localhost:8000/) di browser. API w
 ## Catatan konten dan kebijakan
 
 README ini mencatat struktur serta perilaku implementasi yang tersedia, bukan pengesahan kebijakan penerimaan. Informasi program, persyaratan, periode, biaya, kuota, seleksi, dan klaim beasiswa harus mengikuti konfirmasi PPSB terbaru. Status pengiriman formulir harus dilaporkan sesuai kondisi endpoint yang benar-benar aktif.
+
 

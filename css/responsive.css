@@ -1111,3 +1111,68 @@ h2,
     }
 }
 
+
+/* Homepage content sections use a clean white canvas below the hero. */
+body[data-page="landing"] .intro-section,
+body[data-page="landing"] .program-section,
+body[data-page="landing"] .outcomes-section,
+body[data-page="landing"] .scholarship-section,
+body[data-page="landing"] .facilities-section,
+body[data-page="landing"] .faq-section {
+    background: #fff;
+}
+
+body[data-page="landing"] .outcomes-section {
+    color: var(--body-text);
+}
+
+body[data-page="landing"] .outcomes-section h2,
+body[data-page="landing"] .outcomes-section h3 {
+    color: var(--navy);
+}
+
+body[data-page="landing"] .outcomes-section h2 em {
+    color: var(--gold-text);
+}
+
+body[data-page="landing"] .outcomes-intro,
+body[data-page="landing"] .outcome-list p {
+    color: var(--muted);
+}
+
+body[data-page="landing"] .outcome-list {
+    border-top-color: var(--line);
+}
+
+body[data-page="landing"] .outcome-list article {
+    border-bottom-color: var(--line);
+}
+
+body[data-page="landing"] .timeline-marker {
+    background: #fff;
+}
+
+body[data-page="landing"] .benefit-list div {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 14px 12px;
+}
+
+body[data-page="landing"] .facility-card {
+    box-shadow: 0 4px 16px rgba(var(--navy-rgb), .045);
+}
+
+body[data-page="landing"] .faq-list details {
+    background: #fff;
+}
+
+/* Benefit cards: subtle border emphasis on mouse/trackpad devices only. */
+body[data-page="landing"] .benefit-list div {
+    transition: border-color 280ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body[data-page="landing"] .benefit-list div:hover {
+        border-color: var(--gold);
+    }
+}
