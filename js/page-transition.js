@@ -12,7 +12,7 @@
     if (url.origin !== window.location.origin) return '';
     const path = url.pathname.toLowerCase().replace(/\/+$/, '') || '/';
     if (path === '/' || path.endsWith('/index.html')) return 'landing';
-    if (path.endsWith('/profil.html')) return 'profile';
+    if (path.endsWith('/profile.html') || path.endsWith('/profil.html')) return 'profile';
     if (path.endsWith('/program.html')) return 'program';
     if (path.endsWith('/kurikulum.html')) return 'curriculum';
     if (path.endsWith('/kontak.html')) return 'contact';
