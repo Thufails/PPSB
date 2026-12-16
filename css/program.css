@@ -1,4 +1,4 @@
-/* Program page: editorial expansion of the six learning fields. */
+/* Program Pembelajaran catalog, built on the shared PPSB visual system. */
 
 body[data-page="program"] .site-header .primary-nav>a[aria-current="page"] {
     color: var(--gold-light);
@@ -37,127 +37,281 @@ body[data-page="program"] .site-header.is-scrolled .primary-nav>a[aria-current="
     line-height: 1.08;
 }
 
-.program-hero h1 em {
-    color: var(--gold-light);
-    font-style: normal;
-}
-
-.program-hero-inner>p:last-child {
-    max-width: 600px;
+.program-hero-description {
+    max-width: 720px;
     margin: 20px auto 0;
     color: rgba(255, 255, 255, .8);
     font-size: clamp(16px, 2vw, 19px);
     line-height: 1.65;
 }
 
-.program-disciplines-section {
-    padding: 52px 0 78px;
-    background: var(--background-primary);
-}
-
-.program-detail-intro {
-    max-width: 740px;
-    margin: 0 auto 25px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-    text-align: center;
-}
-
-.program-discipline {
-    display: grid;
-    grid-template-columns: 118px minmax(220px, .92fr) minmax(350px, 1.25fr);
-    align-items: center;
-    gap: 28px;
-    padding: 34px 12px;
-    border-top: 1px solid var(--line);
-}
-
-.program-discipline:last-child {
-    border-bottom: 1px solid var(--line);
-}
-
-.program-discipline-number {
-    color: rgba(141, 107, 33, .42);
-    font-family: var(--display);
-    font-size: clamp(64px, 7vw, 94px);
-    font-weight: 800;
-    letter-spacing: -.08em;
-    line-height: .95;
-}
-
-.program-discipline-index {
-    margin: 0 0 7px;
-    color: var(--gold-text);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-}
-
-.program-discipline-summary h2 {
-    margin: 0;
-    color: var(--navy);
-    font-family: var(--display);
-    font-size: clamp(25px, 3vw, 34px);
-    font-weight: 800;
-    letter-spacing: -.04em;
-    line-height: 1.2;
-}
-
-.program-discipline-summary>p:last-child {
-    max-width: 350px;
-    margin: 11px 0 0;
-    color: var(--muted);
-    font-size: 15px;
+.program-hero-overview {
+    max-width: 760px;
+    margin: 12px auto 0;
+    color: rgba(255, 255, 255, .72);
+    font-size: clamp(14px, 1.45vw, 16px);
     line-height: 1.65;
 }
 
-.program-detail-list {
+.program-catalog-section {
+    padding: 24px 0 76px;
+    background: var(--background-primary, #f5f6f8);
+    scroll-margin-top: calc(var(--navbar-height) + 16px);
+}
+
+.program-cards-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin: 0;
+    gap: 20px;
 }
 
-.program-detail-list>div {
+.program-card {
+    display: flex;
     min-width: 0;
-    padding-left: 14px;
-    border-left: 2px solid rgba(198, 163, 74, .55);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card, 16px);
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(var(--navy-deep-rgb, 16, 33, 59), .045);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
-.program-detail-list dt {
+.program-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(198, 163, 74, .48);
+    box-shadow: 0 10px 25px rgba(var(--navy-deep-rgb, 16, 33, 59), .09);
+}
+
+.program-card-topline {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.program-card-number {
+    color: var(--gold-text);
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.program-required-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border: 1px solid rgba(198, 163, 74, .45);
+    border-radius: 999px;
+    background: rgba(198, 163, 74, .12);
+    color: var(--gold-text);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    line-height: 1;
+}
+
+.program-card h2 {
+    margin: 17px 0 0;
     color: var(--navy);
+    font-family: var(--display);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: 1.25;
+}
+
+.program-card-description {
+    margin: 12px 0 22px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.program-card .button {
+    margin-top: auto;
+    min-height: 44px;
+}
+
+.program-modal[hidden] {
+    display: none;
+}
+
+.program-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(10, 19, 35, .68);
+    opacity: 0;
+    transition: opacity .24s ease;
+}
+
+.program-modal.is-open {
+    opacity: 1;
+}
+
+.program-modal-backdrop {
+    position: absolute;
+    inset: 0;
+}
+
+.program-modal-dialog {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(780px, 100%);
+    max-height: min(88dvh, 820px);
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 24px 80px rgba(4, 12, 25, .3);
+    transform: translateY(12px) scale(.985);
+    transition: transform .24s ease;
+}
+
+.program-modal.is-open .program-modal-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.program-modal-header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 30px 21px;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+}
+
+.program-modal-index {
+    margin: 0 0 7px;
+    color: var(--gold-text);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.program-modal-header h2 {
+    margin: 0;
+    color: var(--navy);
+    font-family: var(--display);
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+}
+
+.program-modal-header .program-required-badge {
+    margin-top: 12px;
+}
+
+.program-modal-close {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.program-modal-close:hover {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+}
+
+.program-modal-close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.program-modal-content {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 26px 30px 32px;
+    color: #4f596a;
+    font-size: 15px;
+    line-height: 1.7;
+    scrollbar-gutter: stable;
+}
+
+.program-modal-content section+section {
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.program-modal-content h3 {
+    margin: 0 0 12px;
+    color: var(--navy);
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 800;
     line-height: 1.4;
 }
 
-.program-detail-list dd {
-    margin: 7px 0 0;
-    color: #7d8794;
-    font-size: 11px;
-    line-height: 1.45;
+.program-modal-content p {
+    margin: 0;
 }
 
-.program-reveal-ready .program-reveal {
+.program-modal-content ol,
+.program-modal-content ul {
+    margin: 0;
+    padding-left: 1.35em;
+}
+
+.program-modal-content li+li {
+    margin-top: 8px;
+}
+
+.program-modal-content li::marker {
+    color: var(--gold-text);
+    font-weight: 700;
+}
+
+body.program-modal-open {
+    overflow: hidden;
+}
+
+.program-card:focus-within,
+.program-modal-close:focus-visible,
+.program-modal-dialog:focus-visible {
+    outline: 3px solid rgba(198, 163, 74, .7);
+    outline-offset: 3px;
+}
+
+.program-reveal-ready .program-card {
     opacity: 0;
-    transform: translateY(14px);
-    transition: opacity .52s ease, transform .52s ease;
+    transform: translateY(12px);
+    transition: opacity .45s ease, transform .45s ease;
+    transition-delay: calc(var(--card-order, 0) * 65ms);
 }
 
-.program-reveal-ready .program-reveal.is-visible {
+.program-reveal-ready .program-card.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
 @media (max-width: 980px) {
-    .program-discipline {
-        grid-template-columns: 90px minmax(0, 1fr);
-        gap: 16px 24px;
-    }
-    .program-detail-list {
-        grid-column: 2;
+    .program-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -166,55 +320,73 @@ body[data-page="program"] .site-header.is-scrolled .primary-nav>a[aria-current="
         min-height: 0;
         padding: calc(72px + 58px) 0 56px;
     }
+
     .program-hero h1 {
         font-size: clamp(39px, 11vw, 54px);
         line-height: 1.1;
     }
-    .program-hero-inner>p:last-child {
+
+    .program-hero-description {
         margin-top: 16px;
         font-size: 15px;
     }
-    .program-disciplines-section {
-        padding: 40px 0 54px;
-    }
-    .program-detail-intro {
-        margin-bottom: 18px;
-        font-size: 13px;
-        text-align: left;
-    }
-    .program-discipline {
-        grid-template-columns: 58px minmax(0, 1fr);
-        gap: 17px 14px;
-        padding: 25px 0;
-    }
-    .program-discipline-number {
-        align-self: start;
-        padding-top: 4px;
-        font-size: 48px;
-    }
-    .program-discipline-summary h2 {
-        font-size: 25px;
-    }
-    .program-discipline-summary>p:last-child {
-        margin-top: 8px;
+
+    .program-hero-overview {
+        max-width: 600px;
+        margin-top: 11px;
         font-size: 14px;
     }
-    .program-detail-list {
-        grid-column: 2;
-        grid-template-columns: 1fr;
-        gap: 11px;
-        padding-top: 15px;
-        border-top: 1px solid var(--line);
+
+    .program-catalog-section {
+        padding: 18px 0 54px;
     }
-    .program-detail-list>div {
-        padding-left: 11px;
+
+    .program-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .program-card {
+        padding: 23px;
+    }
+
+    .program-modal {
+        padding: 12px;
+    }
+
+    .program-modal-dialog {
+        width: 100%;
+        max-height: 92dvh;
+        border-radius: 15px;
+    }
+
+    .program-modal-header {
+        gap: 12px;
+        padding: 19px 19px 17px;
+    }
+
+    .program-modal-close {
+        width: 38px;
+        height: 38px;
+    }
+
+    .program-modal-content {
+        padding: 21px 20px 26px;
+        font-size: 14px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .program-reveal-ready .program-reveal {
+    .program-card,
+    .program-modal,
+    .program-modal-dialog,
+    .program-modal-close {
+        scroll-behavior: auto;
+        transition: none;
+    }
+
+    .program-reveal-ready .program-card {
         opacity: 1;
         transform: none;
-        transition: none;
     }
 }
