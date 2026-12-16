@@ -235,6 +235,49 @@ body[data-page="program"].program-hero-entrance #main .program-hero-overview {
 .program-card .button {
     margin-top: auto;
     min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: none;
+    transform: none;
+    transition: color 225ms ease, opacity 120ms ease;
+}
+
+.program-card .button:hover,
+.program-card .button:active {
+    transform: none;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--navy);
+}
+
+.program-card .button:active {
+    opacity: .72;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .program-card .button:hover {
+        color: var(--gold-text);
+        opacity: 1;
+    }
+}
+
+.program-card .button:focus {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.program-card .button::before,
+.program-card .button::after {
+    display: none;
+    content: none;
 }
 
 .program-modal[hidden] {
