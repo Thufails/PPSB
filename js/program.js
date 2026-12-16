@@ -200,6 +200,10 @@
   window.addEventListener('scroll', updateScrollState, { passive: true });
   updateScrollState();
 
+  if (!reduceMotion.matches) {
+    requestAnimationFrame(() => document.body.classList.add('program-hero-entrance'));
+  }
+
   document.querySelector('.footer-bottom a[href="#top"]')?.addEventListener('click', (event) => {
     event.preventDefault();
     window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });

@@ -53,6 +53,54 @@ body[data-page="program"] .site-header.is-scrolled .primary-nav>a[aria-current="
     line-height: 1.65;
 }
 
+body[data-page="program"].program-hero-entrance #main .program-hero .eyebrow,
+body[data-page="program"].program-hero-entrance #main .program-hero h1,
+body[data-page="program"].program-hero-entrance #main .program-hero-description,
+body[data-page="program"].program-hero-entrance #main .program-hero-overview {
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+}
+
+body[data-page="program"].program-hero-entrance #main .program-hero .eyebrow {
+    animation-name: program-hero-fade;
+    animation-duration: 560ms;
+    animation-delay: 30ms;
+}
+
+body[data-page="program"].program-hero-entrance #main .program-hero h1 {
+    animation-name: program-hero-fade-up;
+    animation-duration: 650ms;
+    animation-delay: 120ms;
+}
+
+body[data-page="program"].program-hero-entrance #main .program-hero-description {
+    animation-name: program-hero-fade-up;
+    animation-duration: 650ms;
+    animation-delay: 240ms;
+}
+
+body[data-page="program"].program-hero-entrance #main .program-hero-overview {
+    animation-name: program-hero-fade-up;
+    animation-duration: 650ms;
+    animation-delay: 360ms;
+}
+
+@keyframes program-hero-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes program-hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .program-catalog-section {
     padding: 24px 0 76px;
     background: var(--background-primary, #f5f6f8);
@@ -473,6 +521,13 @@ body.program-modal-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    body[data-page="program"].program-hero-entrance #main .program-hero .eyebrow,
+    body[data-page="program"].program-hero-entrance #main .program-hero h1,
+    body[data-page="program"].program-hero-entrance #main .program-hero-description,
+    body[data-page="program"].program-hero-entrance #main .program-hero-overview {
+        animation: none;
+    }
+
     .program-card,
     .program-modal,
     .program-modal-dialog,
