@@ -6,6 +6,9 @@
       number: '01',
       id: 'diniyah',
       name: 'Diniyah',
+      image: 'assets/images/program-diniyah.png',
+      imagePosition: 'center 55%',
+      imageAlt: 'Santri pria membaca Al-Qur’an bersama di ruang belajar yang tenang',
       required: true,
       short: "Membentuk pribadi Qur'ani yang membaca dengan tartil, menghafal, dan beradab.",
       explanation: "Program inti yang wajib diikuti seluruh santri. Santri belajar membaca Al-Qur'an dengan tartil sesuai kaidah tajwid, menghafal, dan menjaga hafalan setiap hari. Santri juga dibina beradab kepada Allah, guru, orang tua, dan sesama.",
@@ -24,6 +27,9 @@
       number: '02',
       id: 'managerial',
       name: 'Managerial',
+      image: 'assets/images/program-managerial.png',
+      imagePosition: 'center 50%',
+      imageAlt: 'Santri pria berdiskusi dan menyusun rencana kegiatan bersama',
       short: 'Belajar merencanakan, mengorganisasi, dan memimpin kegiatan dengan tertib.',
       explanation: 'Santri belajar menyusun rencana, membagi tugas, dan menjalankan sebuah kegiatan sampai selesai. Latihannya langsung lewat organisasi santri dan kepanitiaan kegiatan di asrama.',
       materials: [
@@ -42,6 +48,9 @@
       number: '03',
       id: 'bisnis',
       name: 'Bisnis',
+      image: 'assets/images/program-bisnis.png',
+      imagePosition: 'center 58%',
+      imageAlt: 'Santri pria mengelola produk usaha dan membahas kegiatan bisnis',
       short: 'Belajar melihat peluang dan mengelola usaha yang halal dan berkah.',
       explanation: 'Santri dilatih berpikir seperti pelaku usaha, mulai dari mencari peluang, merancang model bisnis, sampai menghitung keuangan usaha. Praktik lanjutannya berlangsung di ekosistem Sinergi Business Solution (SBS).',
       materials: [
@@ -61,6 +70,9 @@
       number: '04',
       id: 'multimedia',
       name: 'Multimedia',
+      image: 'assets/images/program-multimedia.png',
+      imagePosition: 'center 52%',
+      imageAlt: 'Santri pria memproduksi konten dengan kamera dan laptop',
       short: 'Belajar membuat dan menyiarkan konten dakwah dengan adab.',
       explanation: 'Santri belajar membuat konten foto dan video serta menyiarkan kegiatan secara langsung untuk mendukung dakwah dan kegiatan masjid. Pelajarannya berupa praktik, dengan tetap menjaga etika bermedia.',
       materials: [
@@ -78,6 +90,9 @@
       number: '05',
       id: 'leadership',
       name: 'Leadership',
+      image: 'assets/images/program-leadership.png',
+      imagePosition: 'center 50%',
+      imageAlt: 'Santri pria memimpin diskusi kelompok dan mengarahkan kegiatan',
       short: 'Memimpin diri sendiri dahulu, lalu memimpin orang lain dengan amanah.',
       explanation: 'Kepemimpinan dimulai dari diri sendiri. Santri menyusun visi hidup dan memahami kepemimpinan Islami dari teladan Rasulullah ﷺ dan para sahabat. Pada tahap berikutnya, santri dilatih mengambil keputusan, mengelola proyek dan tim, serta memimpin kegiatan sosial.',
       materials: [
@@ -96,6 +111,9 @@
       number: '06',
       id: 'komunikasi',
       name: 'Komunikasi',
+      image: 'assets/images/program-komunikasi.png',
+      imagePosition: 'center 52%',
+      imageAlt: 'Santri pria menyampaikan presentasi kepada kelompoknya',
       short: 'Berbicara dan menulis dengan jelas, santun, dan percaya diri.',
       explanation: 'Santri belajar menyampaikan pesan dengan jelas dan santun, baik lisan maupun tulisan. Latihan berbicara dilakukan rutin, termasuk kultum bergilir.',
       materials: [
@@ -123,12 +141,38 @@
   const modalTitle = document.querySelector('#program-modal-title');
   const modalIndex = document.querySelector('#program-modal-index');
   const modalBadge = document.querySelector('#program-modal-badge');
+  const modalImage = document.querySelector('#program-modal-image');
   const modalContent = document.querySelector('#program-modal-content');
   const closeButton = modal?.querySelector('[data-modal-close]');
   let returnFocusTo = null;
-  let previousBodyOverflow = '';
-  let previousBodyPaddingRight = '';
+  let previousBodyStyles = null;
   let modalClosing = false;
+  let modalCloseTimer = null;
+  let modalTransitionHandler = null;
+
+  const clearModalCloseWait = () => {
+    if (modalCloseTimer !== null) {
+      window.clearTimeout(modalCloseTimer);
+      modalCloseTimer = null;
+    }
+    if (modal && modalTransitionHandler) {
+      modal.removeEventListener('transitionend', modalTransitionHandler);
+      modal.removeEventListener('transitioncancel', modalTransitionHandler);
+      modalTransitionHandler = null;
+    }
+  };
+
+  const restoreBodyStyles = () => {
+    if (!previousBodyStyles) return;
+    Object.entries(previousBodyStyles).forEach(([property, saved]) => {
+      if (saved.value) {
+        document.body.style.setProperty(property, saved.value, saved.priority);
+      } else {
+        document.body.style.removeProperty(property);
+      }
+    });
+    previousBodyStyles = null;
+  };
 
   const closeMenu = () => {
     menuButton?.setAttribute('aria-expanded', 'false');
@@ -168,6 +212,9 @@
     if (!cardsContainer) return;
     cardsContainer.innerHTML = programs.map((program, index) => `
       <article class="program-card" style="--card-order:${index}" aria-labelledby="program-card-title-${program.id}">
+        <div class="program-image-frame program-card-image-frame">
+          <img class="program-image" src="${program.image}" alt="${program.imageAlt}" loading="lazy" decoding="async" style="object-position:${program.imagePosition}">
+        </div>
         <div class="program-card-topline">
           <span class="program-card-number">${program.number}</span>
           ${program.required ? '<span class="program-required-badge">WAJIB</span>' : ''}
@@ -205,11 +252,16 @@
 
   const openModal = (program, trigger) => {
     if (!modal || !dialog || !modalContent) return;
+    clearModalCloseWait();
     returnFocusTo = trigger;
     modalClosing = false;
+    modal.inert = false;
     modalIndex.textContent = `Program ${program.number}`;
     modalTitle.textContent = program.name;
     modalBadge.hidden = !program.required;
+    modalImage.src = program.image;
+    modalImage.alt = program.imageAlt;
+    modalImage.style.objectPosition = program.imagePosition;
     modalContent.replaceChildren();
 
     const explanation = document.createElement('p');
@@ -219,15 +271,22 @@
     addModalSection('Materi', createList(program.materials, true));
     addModalSection('Hasil yang Diharapkan', createList(program.outcomes));
 
-    previousBodyOverflow = document.body.style.overflow;
-    previousBodyPaddingRight = document.body.style.paddingRight;
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    if (scrollbarWidth > 0) {
-      const currentPadding = Number.parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;
-      document.body.style.paddingRight = `${currentPadding + scrollbarWidth}px`;
+    if (!document.body.classList.contains('program-modal-open')) {
+      previousBodyStyles = ['overflow', 'padding-right'].reduce((saved, property) => {
+        saved[property] = {
+          value: document.body.style.getPropertyValue(property),
+          priority: document.body.style.getPropertyPriority(property)
+        };
+        return saved;
+      }, {});
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbarWidth > 0) {
+        const currentPadding = Number.parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;
+        document.body.style.paddingRight = `${currentPadding + scrollbarWidth}px`;
+      }
+      document.body.style.overflow = 'hidden';
+      document.body.classList.add('program-modal-open');
     }
-    document.body.style.overflow = 'hidden';
-    document.body.classList.add('program-modal-open');
     modal.hidden = false;
     requestAnimationFrame(() => {
       modal.classList.add('is-open');
@@ -237,11 +296,12 @@
 
   const finishModalClose = () => {
     if (!modal || !modalClosing) return;
+    clearModalCloseWait();
     modal.hidden = true;
     modal.classList.remove('is-open');
+    modal.inert = true;
     document.body.classList.remove('program-modal-open');
-    document.body.style.overflow = previousBodyOverflow;
-    document.body.style.paddingRight = previousBodyPaddingRight;
+    restoreBodyStyles();
     modalClosing = false;
     returnFocusTo?.focus();
     returnFocusTo = null;
@@ -251,13 +311,19 @@
     if (!modal || modal.hidden || modalClosing) return;
     modalClosing = true;
     modal.classList.remove('is-open');
+    modal.inert = true;
     if (reduceMotion.matches) {
       finishModalClose();
       return;
     }
-    modal.addEventListener('transitionend', (event) => {
-      if (event.target === modal && event.propertyName === 'opacity') finishModalClose();
-    }, { once: true });
+    modalTransitionHandler = (event) => {
+      if (event.target === modal && (event.type === 'transitioncancel' || event.propertyName === 'opacity')) {
+        finishModalClose();
+      }
+    };
+    modal.addEventListener('transitionend', modalTransitionHandler);
+    modal.addEventListener('transitioncancel', modalTransitionHandler);
+    modalCloseTimer = window.setTimeout(finishModalClose, 320);
   };
 
   renderCards();
