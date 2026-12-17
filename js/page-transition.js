@@ -2,101 +2,115 @@
   'use strict';
 
   const body = document.body;
-  const currentPage = body.dataset.page;
+  const root = document.documentElement;
+  const currentPage = body.dataset.page || '';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const exitDuration = 340;
+  const exitDuration = 220;
+  const nativeArrivalKey = 'ppsb-native-page-transition-arrival';
 
-  const getViewTransitionRule = () => {
-    if (!('CSSViewTransitionRule' in window)) return null;
+  const pageFromUrl = (url) => {
+    if (url.origin !== window.location.origin) return '';
+    const path = url.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    if (path === '/' || path.endsWith('/index.html')) return 'landing';
+    if (path.endsWith('/profile.html') || path.endsWith('/profil.html')) return 'profile';
+    if (path.endsWith('/program.html')) return 'program';
+    if (path.endsWith('/kurikulum.html')) return 'curriculum';
+    if (path.endsWith('/kontak.html')) return 'contact';
+    if (path.endsWith('/pmb.html')) return 'pmb';
+    if (path.endsWith('/pendaftaran.html')) return 'registration';
+    return '';
+  };
+
+  const hasNativeCrossDocumentTransition = () => {
+    if (!('CSSViewTransitionRule' in window)) return false;
     for (const sheet of document.styleSheets) {
       try {
-        const rule = [...sheet.cssRules].find((item) => item instanceof CSSViewTransitionRule && item.navigation === 'auto');
-        if (rule) return rule;
+        const rules = [...sheet.cssRules];
+        if (rules.some((rule) => rule instanceof CSSViewTransitionRule && rule.navigation === 'auto')) return true;
       } catch {
         // Ignore stylesheets that are not readable due to cross-origin restrictions.
       }
     }
-    return null;
+    return false;
   };
 
-  const hasNativeCrossDocumentTransition = Boolean(getViewTransitionRule());
+  const nativeTransitionsAvailable = hasNativeCrossDocumentTransition();
 
-  const pageFromUrl = (url) => {
-    if (url.origin !== window.location.origin) return null;
-    const path = url.pathname.replace(/\/+$/, '') || '/';
-    if (path.endsWith('/pendaftaran.html')) return 'registration';
-    if (path.endsWith('/pmb.html')) return 'pmb';
-    if (path.endsWith('/index.html') || path === '/') return 'landing';
-    return null;
-  };
-
-  const pageUrl = (page) => {
-    if (page === 'registration') return new URL('pendaftaran.html', window.location.href).href;
-    if (page === 'pmb') return new URL('pmb.html', window.location.href).href;
-    if (page === 'landing') return new URL('index.html', window.location.href).href;
-    return '';
-  };
-
-  const shouldAnimateLandingEntry = () => {
-    let targetPage = '';
+  const saveNativeArrival = (page) => {
+    if (!page) return;
     try {
-      targetPage = sessionStorage.getItem('ppsb-page-transition-target') || '';
-      if (targetPage === currentPage) sessionStorage.removeItem('ppsb-page-transition-target');
+      sessionStorage.setItem(nativeArrivalKey, JSON.stringify({ page, time: Date.now() }));
     } catch {
-      // Page entry animations still work without sessionStorage.
+      // The browser transition remains functional when storage is unavailable.
     }
-    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-    return currentPage === 'registration' || currentPage === 'pmb' || targetPage === currentPage || navigationType === 'back_forward';
   };
 
-  if (!reducedMotion.matches && shouldAnimateLandingEntry()) {
-    const startEntryAnimation = () => body.classList.add('page-transition-entry');
-    if (document.documentElement.classList.contains('preloader-active')) {
-      document.addEventListener('ppsb:preloader-hidden', startEntryAnimation, { once: true });
-    } else {
-      startEntryAnimation();
+  let nativeArrival = false;
+  if (nativeTransitionsAvailable) {
+    try {
+      const arrival = JSON.parse(sessionStorage.getItem(nativeArrivalKey) || 'null');
+      if (arrival?.page === currentPage && Date.now() - arrival.time < 10000) nativeArrival = true;
+      if (arrival) sessionStorage.removeItem(nativeArrivalKey);
+    } catch {
+      // Continue without the optional transition coordination marker.
     }
   }
 
+  const startEntrance = () => {
+    if (reducedMotion.matches) return;
+    // The landing page owns its entrance in main.js, including its typewriter.
+    if (currentPage === 'landing') return;
+    if (nativeArrival && !root.classList.contains('preloader-active')) return;
+    body.classList.add('page-transition-entry');
+  };
+
+  if (root.classList.contains('preloader-active')) {
+    document.addEventListener('ppsb:preloader-hidden', startEntrance, { once: true });
+  } else {
+    startEntrance();
+  }
+
   window.addEventListener('pageshow', (event) => {
-    if (reducedMotion.matches || !event.persisted) return;
-    body.classList.remove('page-exiting', 'page-exiting-to-landing', 'page-exiting-to-registration', 'page-exiting-to-pmb');
-    body.classList.remove('page-transition-entry');
-    window.requestAnimationFrame(() => body.classList.add('page-transition-entry'));
+    if (!event.persisted) return;
+    // Restore the cached page without leaving an exit state or replaying entrance.
+    body.classList.remove('page-exiting', 'page-transition-entry');
   });
 
-  // Cross-document View Transitions are native on same-origin navigation when
-  // the browser recognizes @view-transition. Add direction-specific types on exit.
   window.addEventListener('pageswap', (event) => {
-    if (reducedMotion.matches || !event.viewTransition || !event.activation?.destination?.url) return;
+    if (!event.viewTransition || !event.activation?.destination?.url) return;
+    if (body.classList.contains('page-exiting')) {
+      event.viewTransition.skipTransition();
+      return;
+    }
+    if (reducedMotion.matches) return;
     const destination = pageFromUrl(new URL(event.activation.destination.url));
-    if (currentPage === 'landing' && destination === 'registration') event.viewTransition.types.add('landing-to-registration');
-    if (currentPage === 'registration' && destination === 'landing') event.viewTransition.types.add('registration-to-landing');
-    if (currentPage === 'landing' && destination === 'pmb') event.viewTransition.types.add('landing-to-pmb');
-    if (currentPage === 'pmb' && destination === 'landing') event.viewTransition.types.add('pmb-to-landing');
-    if (currentPage === 'pmb' && destination === 'registration') event.viewTransition.types.add('pmb-to-registration');
+    if (destination && destination !== currentPage) saveNativeArrival(destination);
   });
-
-  if (reducedMotion.matches || hasNativeCrossDocumentTransition) return;
 
   document.addEventListener('click', (event) => {
-    if (reducedMotion.matches || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (reducedMotion.matches || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || body.classList.contains('page-exiting')) return;
+
     const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!anchor || anchor.target && anchor.target !== '_self' || anchor.hasAttribute('download')) return;
+    if (!anchor || (anchor.target && anchor.target.toLowerCase() !== '_self') || anchor.hasAttribute('download') || anchor.relList.contains('external')) return;
 
-    const destinationUrl = new URL(anchor.href, window.location.href);
-    const destinationPage = pageFromUrl(destinationUrl);
-    if (!destinationPage || destinationPage === currentPage || destinationUrl.hash && destinationUrl.pathname === window.location.pathname) return;
-
-    event.preventDefault();
+    let destinationUrl;
     try {
-      sessionStorage.setItem('ppsb-page-transition-target', destinationPage);
+      destinationUrl = new URL(anchor.href, window.location.href);
     } catch {
-      // The CSS exit and normal navigation do not depend on sessionStorage.
+      return;
     }
 
+    const destinationPage = pageFromUrl(destinationUrl);
+    if (!destinationPage || destinationPage === currentPage) return;
+    if (destinationUrl.hash && destinationUrl.pathname === window.location.pathname) return;
+
+    if (nativeTransitionsAvailable) {
+      saveNativeArrival(destinationPage);
+      return;
+    }
+
+    event.preventDefault();
     body.classList.add('page-exiting');
-    body.classList.add(`page-exiting-to-${destinationPage}`);
     window.setTimeout(() => window.location.assign(destinationUrl.href), exitDuration);
   });
 })();

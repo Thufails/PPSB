@@ -3,69 +3,84 @@
   const navigation = document.querySelector('.primary-nav');
   const siteHeader = document.querySelector('.site-header');
   const brandLink = siteHeader?.querySelector('.brand[href="#top"]');
-  const hero = document.querySelector('.hero');
+  const heroSection = document.querySelector('.hero');
 
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const wait = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
-  const nextFrame = () => new Promise((resolve) => window.requestAnimationFrame(resolve));
+  const startHeroEntrance = () => {
+    const heading = heroSection?.querySelector('#hero-title');
+    const eyebrow = heroSection?.querySelector('.eyebrow');
+    if (!heading || heading.dataset.entranceStarted === 'true') return;
 
-  const typeText = (textNode, text, speed = 74) => new Promise((resolve) => {
-    let index = 0;
-    const typeNextCharacter = () => {
-      if (motionPreference.matches || index >= text.length) {
-        textNode.textContent = text;
-        resolve();
-        return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
+    heading.dataset.entranceStarted = 'true';
+
+    const wait = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
+    const nextFrame = () => new Promise((resolve) => window.requestAnimationFrame(resolve));
+    const reveal = (element) => element?.classList.add('is-entrance-visible');
+
+    const animate = async () => {
+      try {
+        document.body.classList.add('hero-entrance-active');
+
+        const textNodes = [];
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        const characters = [];
+        textNodes.forEach((textNode) => {
+          const fragment = document.createDocumentFragment();
+          Array.from(textNode.nodeValue).forEach((character) => {
+            const span = document.createElement('span');
+            span.className = 'hero-title-character';
+            span.setAttribute('aria-hidden', 'true');
+            span.textContent = character;
+            fragment.append(span);
+            characters.push(span);
+          });
+          textNode.replaceWith(fragment);
+        });
+
+        heading.classList.add('hero-title-typing');
+        await nextFrame();
+        reveal(eyebrow);
+        await wait(440);
+        reveal(heading);
+        await wait(330);
+
+        for (const character of characters) {
+          if (reducedMotion.matches) {
+            characters.forEach((item) => item.classList.add('is-typed'));
+            break;
+          }
+          heading.querySelector('.is-current')?.classList.remove('is-current');
+          character.classList.add('is-typed', 'is-current');
+          await wait(/[.!?]/.test(character.textContent) ? 95 : 34);
+        }
+
+        heading.querySelector('.is-current')?.classList.remove('is-current');
+        await wait(160);
+        reveal(heroSection.querySelector('.hero-intro'));
+        await wait(320);
+        reveal(heroSection.querySelector('.hero-actions'));
+        await wait(240);
+        reveal(heroSection.querySelector('.hero-facts'));
+        await wait(450);
+        document.body.classList.remove('hero-entrance-active');
+        heading.classList.remove('hero-title-typing');
+      } catch {
+        // Restore the complete headline and visible content if animation setup fails.
+        document.body.classList.remove('hero-entrance-active');
+        heading.classList.remove('hero-title-typing');
       }
-      textNode.textContent = text.slice(0, ++index);
-      window.setTimeout(typeNextCharacter, speed);
     };
-    window.setTimeout(typeNextCharacter, speed);
-  });
 
-  const playHeroEntrance = async () => {
-    if (!hero || motionPreference.matches) return;
-
-    const heading = hero.querySelector('#hero-title');
-    const emphasis = heading?.querySelector('em');
-    const firstLine = heading && [...heading.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
-    if (!heading || !emphasis || !firstLine) return;
-
-    const firstLineText = firstLine.textContent;
-    const secondLineText = emphasis.textContent;
-    heading.style.minHeight = `${heading.getBoundingClientRect().height}px`;
-    firstLine.textContent = '';
-    emphasis.textContent = '';
-    hero.classList.add('entrance-enabled');
-    siteHeader?.classList.add('entrance-enabled');
-
-    await nextFrame();
-    hero.classList.add('background-entered');
-    siteHeader?.classList.add('entrance-visible');
-
-    await wait(180);
-    hero.querySelector('.hero-copy > .eyebrow')?.classList.add('entrance-visible');
-    await wait(560);
-
-    heading.classList.add('entrance-visible');
-    await typeText(firstLine, firstLineText);
-    await wait(130);
-    await typeText(emphasis, secondLineText);
-
-    await wait(160);
-    hero.querySelector('.hero-intro')?.classList.add('entrance-visible');
-    await wait(180);
-    hero.querySelector('.hero-actions')?.classList.add('entrance-visible');
-    await wait(180);
-    hero.querySelector('.hero-facts')?.classList.add('entrance-visible');
-    await wait(850);
-    heading.style.removeProperty('min-height');
+    animate();
   };
 
   if (document.documentElement.classList.contains('preloader-active')) {
-    document.addEventListener('ppsb:preloader-hidden', playHeroEntrance, { once: true });
+    document.addEventListener('ppsb:preloader-hidden', startHeroEntrance, { once: true });
   } else {
-    playHeroEntrance();
+    startHeroEntrance();
   }
 
   const closeMenu = () => {
@@ -106,7 +121,7 @@
   }));
 
   const revealTargets = document.querySelectorAll(
-    '.intro-grid, .intro-ribbon, .timeline-item, .learning-card, .outcome-list article, .requirements-list li, .scholarship-emblem, .scholarship-copy, .facility-card, .faq-list details',
+    '.intro-grid, .intro-ribbon, .timeline-item, .outcome-list article, .scholarship-emblem, .scholarship-copy, .facility-card, .faq-list details',
   );
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
