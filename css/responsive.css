@@ -1113,6 +1113,35 @@ h2,
 
 
 /* Homepage content sections use a clean white canvas below the hero. */
+body[data-page="landing"] .program-section {
+    padding-bottom: 32px;
+}
+
+body[data-page="landing"] .program-section + .outcomes-section {
+    padding-top: 32px;
+}
+
+@media (max-width: 800px) {
+    body[data-page="landing"] .program-section {
+        padding-bottom: 28px;
+    }
+    body[data-page="landing"] .program-section + .outcomes-section {
+        padding-top: 28px;
+    }
+}
+
+@media (max-width: 560px) {
+    body[data-page="landing"] .program-section {
+        padding-bottom: 24px;
+    }
+    body[data-page="landing"] .program-section + .outcomes-section {
+        padding-top: 24px;
+    }
+    body[data-page="landing"] .program-section .timeline-item:last-child {
+        padding-bottom: 0;
+    }
+}
+
 body[data-page="landing"] .intro-section,
 body[data-page="landing"] .program-section,
 body[data-page="landing"] .outcomes-section,
@@ -1146,6 +1175,18 @@ body[data-page="landing"] .outcome-list {
 
 body[data-page="landing"] .outcome-list article {
     border-bottom-color: var(--line);
+}
+
+/* Balance the two remaining outcomes with the introduction. */
+body[data-page="landing"] .outcome-list {
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+}
+
+@media (min-width: 561px) {
+    body[data-page="landing"] .outcome-list {
+        align-self: center;
+    }
 }
 
 body[data-page="landing"] .timeline-marker {
