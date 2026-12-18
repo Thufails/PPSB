@@ -1,6 +1,6 @@
 # Website Pondok Peradaban Sukses Berkah
 
-Website publik PPSB untuk memperkenalkan lembaga, program pembinaan, kurikulum, informasi penerimaan santri baru, serta kanal kontak dan pendaftaran.
+Website publik PPSB untuk memperkenalkan lembaga, visi dan misi, program pembinaan, kurikulum, informasi penerimaan santri baru, serta kanal kontak dan pendaftaran.
 
 Project menggunakan HTML, CSS, dan Vanilla JavaScript sebagai situs statis tanpa framework atau proses build. Dokumen kebutuhan produk tersedia di [PRD Projek Website PPSB](PRD%20Projek%20Website%20PPSB.docx).
 
@@ -16,9 +16,42 @@ Project menggunakan HTML, CSS, dan Vanilla JavaScript sebagai situs statis tanpa
 
 Navbar menautkan ke `profile.html` untuk halaman Profil PPSB.
 
+## Halaman Profile — visi dan misi
+
+`profile.html` menggunakan `css/profile.css` dan `js/profile.js`, serta navbar, footer, font, dan transisi bersama website. Hero navy menampilkan **Membangun Peradaban, Menumbuhkan Keberkahan.** dengan aksen emas pada frasa terakhir. Wrapping dan ukuran font responsif ditujukan untuk menjaga seluruh teks terbaca pada layar mobile 320–430px.
+
+Section Visi berisi dua card dalam satu grid:
+
+- **VISI:** STATEMEN — BERKONTRIBUSI DALAM MEMBANGUN PERADABAN SUKSES BERKAH; STATE — 114 KAWASAN SUKSES BERKAH. Isi memakai aksen hijau dan referensi `QS. AL-BAQARAH : 30` tanpa tambahan ayat atau tafsir.
+- **VISI AKHIRAT:** “Masuk Surga Bersama Keluarga Besar Pondok Entrepreneur Utsman bin Affan, Bertetangga dengan Sahabat Perjuangan, Bertemu dengan Allah dan Rasulullah.”
+
+Section Misi memakai background putih `#FFFFFF`, dengan heading **MEMBANGUN 4 PILAR PERADABAN DI 114 KAWASAN PERADABAN SUKSES BERKAH** dan empat card:
+
+- **Baitullah:** Membangun dan memakmurkan masjid sebagai pusat peradaban sukses berkah.
+- **Baitul Tarbiyah:** Rumah-rumah Quran dan pondok yang mencetak para penghafal Quran dan calon pemimpin umat.
+- **Baitul Maal:** Unit amal sosial yang bisa berkontribusi kepada umat.
+- **Baitul Muamalah:** Unit amal usaha yang sebagian hasilnya digunakan untuk kepentingan umat.
+
+Ikon outline emas dibuat dengan inline SVG: masjid, buku terbuka, tangan dengan koin, dan toko. Grid Visi serta Misi menjadi satu kolom pada mobile. Card menggunakan reveal berbasis Intersection Observer, hover border emas pada perangkat pointer presisi, dan dukungan `prefers-reduced-motion`.
+
+## Menu navbar aktif
+
+`js/navigation.js` mencocokkan URL saat ini dengan tautan navbar dan menerapkan `aria-current="page"`. `css/navigation.css` mengatur warna gold dengan transisi 250ms; pada header putih setelah scroll digunakan gold yang lebih gelap untuk keterbacaan. Menu aktif tetap ditandai pada dropdown mobile dan tidak bergantung pada hover.
+
+| URL | Menu aktif |
+| --- | --- |
+| `/` atau `index.html` | Home |
+| `profile.html` | Profil |
+| `program.html` | Program |
+| `kurikulum.html` | Kurikulum |
+| `kontak.html` | Kontak |
+
+Tombol **Daftar Sekarang**, link download, link eksternal, dan anchor dalam halaman dikecualikan. PMB mempertahankan navbar anchor section; halaman pendaftaran tidak memiliki navbar utama. Aset navigasi bersama dimuat pada enam halaman yang memiliki navbar. Mekanisme ini tidak mengubah animasi entrance atau transisi halaman.
+
 ## Interaksi utama
 
 - Navbar responsif dengan menu mobile, pergantian logo/warna saat scroll, dan navigasi antarhalaman.
+- Menu halaman aktif mengikuti URL secara otomatis melalui atribut `aria-current="page"` dan styling bersama.
 - Sistem page transition bersama untuk navigasi internal, dengan dukungan `prefers-reduced-motion`.
 - Preloader hanya muncul pada kunjungan pertama ke beranda dalam satu sesi tab; menunggu `window.load` dan minimum 1.500 ms sebelum fade-out.
 - Animasi Hero beranda, termasuk efek typing headline, dikelola terpisah dan tidak diubah oleh animasi halaman lain.
@@ -61,7 +94,9 @@ README.md            Panduan teknis dan status project
 PRD Projek Website PPSB.docx  Kebutuhan produk seluruh website
 ```
 
-File bersama utama mencakup `css/style.css`, `css/responsive.css`, `css/page-transition.css`, `js/main.js`, dan `js/page-transition.js`. Preloader memakai `css/preloader.css` dan `js/preloader.js`; halaman lain memiliki aset CSS/JS khusus. PRD mencantumkan alur pengunjung dari beranda ke Program, Kurikulum, Kontak, PMB, dan formulir pendaftaran.
+File bersama utama mencakup `css/style.css`, `css/responsive.css`, `css/page-transition.css`, `css/navigation.css`, `js/main.js`, `js/page-transition.js`, dan `js/navigation.js`. Preloader memakai `css/preloader.css` dan `js/preloader.js`. Profile menggunakan `css/profile.css` dan `js/profile.js`; halaman lain memiliki aset CSS/JS khusus.
+
+Alur pengunjung: buka beranda → kenali visi dan misi melalui Profil → jelajahi Program dan Kurikulum → hubungi PPSB melalui Kontak atau lanjut ke PMB melalui Daftar Sekarang. Formulir multi-step tersedia pada `pendaftaran.html` dengan status pengiriman daring sebagaimana dijelaskan di atas. Pengunjung dapat masuk langsung ke halaman mana pun; menu aktif mengikuti halaman yang dibuka.
 
 ## Menjalankan secara lokal
 
