@@ -1,0 +1,23 @@
+/* Shared page marker; selectors also cover hover and the mobile dropdown. */
+.site-header .primary-nav > a:not(.button):not(.nav-cta) {
+    transition: color 250ms ease;
+}
+
+.site-header .primary-nav > a[aria-current="page"]:not(.button):not(.nav-cta) {
+    color: var(--gold);
+}
+
+/* The darker gold token keeps text readable against the white scrolled header. */
+.site-header.is-scrolled .primary-nav > a[aria-current="page"]:not(.button):not(.nav-cta) {
+    color: var(--gold-text);
+}
+
+.site-header .primary-nav.is-open > a[aria-current="page"]:not(.button):not(.nav-cta) {
+    color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header .primary-nav > a:not(.button):not(.nav-cta) {
+        transition: none;
+    }
+}

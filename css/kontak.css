@@ -1,13 +1,5 @@
 /* Dedicated styles for the PPSB contact page. */
 
-body[data-page="contact"] .site-header .primary-nav>a[aria-current="page"] {
-    color: var(--gold-light);
-}
-
-body[data-page="contact"] .site-header.is-scrolled .primary-nav>a[aria-current="page"] {
-    color: var(--gold-text);
-}
-
 .contact-hero {
     min-height: 370px;
     display: grid;
