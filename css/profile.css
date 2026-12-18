@@ -46,14 +46,6 @@ body[data-page="profile"] .profile-hero .eyebrow {
     white-space: normal;
 }
 
-body[data-page="profile"] .site-header .primary-nav>a[aria-current="page"] {
-    color: var(--gold-light);
-}
-
-body[data-page="profile"] .site-header.is-scrolled .primary-nav>a[aria-current="page"] {
-    color: var(--gold-text);
-}
-
 body[data-page="profile"] .profile-section-heading {
     max-width: 760px;
     margin: 0 0 28px;
@@ -148,7 +140,7 @@ body[data-page="profile"] .profile-afterlife-statement {
 }
 
 body[data-page="profile"] .profile-mission {
-    background: var(--background-primary);
+    background: #FFFFFF;
 }
 
 body[data-page="profile"] .profile-mission-heading {
