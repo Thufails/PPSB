@@ -1,12 +1,14 @@
 body[data-page="profile"] .profile-hero {
     min-height: 390px;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: end;
     padding: calc(var(--navbar-height) + 64px) 0 58px;
     text-align: center;
 }
 
 body[data-page="profile"] .profile-hero-inner {
+    min-width: 0;
     max-width: 900px;
     margin-inline: auto;
 }
@@ -17,6 +19,9 @@ body[data-page="profile"] .profile-hero .eyebrow {
 }
 
 body[data-page="profile"] .profile-hero h1 {
+    max-width: 100%;
+    white-space: normal;
+    word-break: normal;
     margin: 0 auto;
     color: #fff;
     font: 800 clamp(40px, 5.8vw, 68px)/1.08 var(--display);
@@ -33,6 +38,12 @@ body[data-page="profile"] .profile-hero-inner>p:last-child {
     margin: 18px auto 0;
     color: rgba(255, 255, 255, .82);
     font-size: clamp(15px, 1.8vw, 18px);
+    line-height: 1.65;
+}
+
+body[data-page="profile"] .profile-hero .eyebrow {
+    max-width: 100%;
+    white-space: normal;
 }
 
 body[data-page="profile"] .site-header .primary-nav>a[aria-current="page"] {
@@ -170,6 +181,32 @@ body[data-page="profile"] .profile-pillar-number {
     letter-spacing: -.08em;
 }
 
+body[data-page="profile"] .profile-pillar-marker {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+}
+
+body[data-page="profile"] .profile-pillar-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(198, 163, 74, .09);
+    color: var(--gold);
+}
+
+body[data-page="profile"] .profile-pillar-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 body[data-page="profile"] .profile-mission-card .profile-card-label {
     margin-bottom: 5px;
 }
@@ -232,6 +269,19 @@ body[data-page="profile"].profile-reveal-ready .profile-mission-card:nth-child(e
     }
     body[data-page="profile"] .profile-hero h1 br {
         display: none;
+    }
+    body[data-page="profile"] .profile-hero-inner {
+        width: calc(100% - 40px);
+    }
+    body[data-page="profile"] .profile-hero h1 {
+        font-size: clamp(32px, 8.8vw, 44px);
+        line-height: 1.16;
+        letter-spacing: -.045em;
+    }
+    body[data-page="profile"] .profile-hero .eyebrow {
+        font-size: 11px;
+        line-height: 1.6;
+        letter-spacing: .08em;
     }
     body[data-page="profile"] .profile-vision-grid,
     body[data-page="profile"] .profile-mission-grid {
