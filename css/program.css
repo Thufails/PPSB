@@ -1,13 +1,5 @@
 /* Program Pembelajaran catalog, built on the shared PPSB visual system. */
 
-body[data-page="program"] .site-header .primary-nav>a[aria-current="page"] {
-    color: var(--gold-light);
-}
-
-body[data-page="program"] .site-header.is-scrolled .primary-nav>a[aria-current="page"] {
-    color: var(--gold-text);
-}
-
 .program-hero {
     min-height: 392px;
     display: grid;
