@@ -427,38 +427,6 @@ body[data-page="pmb"] .section-pad {
     width: 100%;
 }
 
-.pmb-learning-fields {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 22px;
-    align-items: start;
-    margin-top: 20px;
-    padding-top: 14px;
-    border-top: 1px solid #d8dde3;
-}
-
-.pmb-learning-fields strong {
-    color: var(--navy);
-    font-size: 12px;
-}
-
-.pmb-learning-fields p {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 12px;
-    align-items: center;
-    margin: 0;
-    color: #687282;
-    font-size: 13px;
-}
-
-.pmb-learning-fields p span {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: var(--gold-text);
-}
-
 .pmb-registration-flow {
     background: #fff;
 }
@@ -1222,14 +1190,6 @@ body[data-page="pmb"] .section-pad {
         max-width: 85px;
         font-size: 10px;
         line-height: 1.35;
-    }
-    .pmb-learning-fields {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-    .pmb-learning-fields p {
-        gap: 7px 9px;
-        font-size: 12px;
     }
     .pmb-stepper {
         margin-top: 22px;
