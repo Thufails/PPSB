@@ -8,7 +8,7 @@ Project menggunakan HTML, CSS, dan Vanilla JavaScript sebagai situs statis tanpa
 
 - `index.html` — beranda dengan pengenalan PPSB, tahapan pembinaan 24 bulan, profil pembina, peluang setelah pembinaan, dukungan beasiswa, fasilitas, FAQ, kontak, dan footer.
 - `program.html` — enam program pembelajaran dalam card responsif. Tombol **Lihat Penjelasan** membuka modal dinamis berisi penjelasan, materi, dan hasil program.
-- `kurikulum.html` — empat pilar kurikulum PPSB: Baitullah, Baitut Tarbiyah, Baitul Mal, dan Baitul Muamalah.
+- `kurikulum.html` — empat pilar kurikulum PPSB: Baitullah, Baitul Qur'an, Baitul Mal, dan Baitul Muamalah.
 - `kontak.html` — alamat, WhatsApp, media sosial resmi, dan peta lokasi PPSB.
 - `profile.html` — visi, visi akhirat, dan misi empat pilar PPSB.
 - `pmb.html` — informasi penerimaan santri baru, tahapan pembinaan, persyaratan, formulir awal, Google Form resmi, dan jalur pertanyaan melalui WhatsApp.

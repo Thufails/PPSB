@@ -312,3 +312,98 @@ body[data-page="profile"].profile-reveal-ready .profile-mission-card:nth-child(e
         transform: none;
     }
 }
+
+/* Editorial introduction to the pondok's mentor. */
+body[data-page="profile"] .profile-mentor {
+    background: #fff;
+}
+body[data-page="profile"] .profile-mentor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: clamp(30px, 5vw, 70px);
+}
+body[data-page="profile"] .profile-mentor-message {
+    text-align: center;
+}
+body[data-page="profile"] .profile-mentor-quote-mark {
+    display: block;
+    height: 60px;
+    color: var(--gold);
+    font: 700 100px/.95 Georgia, serif;
+}
+body[data-page="profile"] .profile-mentor-quote {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--navy);
+    font: 700 clamp(25px, 3.2vw, 42px)/1.4 var(--display);
+    letter-spacing: -.035em;
+}
+body[data-page="profile"] .profile-mentor-identity {
+    margin-top: 28px;
+}
+body[data-page="profile"] .profile-mentor-identity h2 {
+    margin: 0;
+    color: var(--navy);
+    font: 700 20px/1.4 var(--display);
+    letter-spacing: 0;
+}
+body[data-page="profile"] .profile-mentor-identity p {
+    max-width: 400px;
+    margin: 7px auto 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+}
+body[data-page="profile"] .profile-mentor-photo img {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+}
+body[data-page="profile"].profile-reveal-ready .profile-mentor-message.profile-reveal,
+body[data-page="profile"].profile-reveal-ready .profile-mentor-photo.profile-reveal {
+    transition-duration: 700ms;
+}
+@media (max-width: 800px) {
+    body[data-page="profile"] .profile-mentor-layout {
+        gap: 26px;
+    }
+    body[data-page="profile"] .profile-mentor-quote {
+        font-size: clamp(24px, 3.5vw, 32px);
+    }
+}
+@media (max-width: 620px) {
+    body[data-page="profile"] .profile-mentor-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+    body[data-page="profile"] .profile-mentor-photo img {
+        width: min(100%, 320px);
+    }
+    body[data-page="profile"] .profile-mentor-identity {
+        margin-top: 22px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="profile"].profile-reveal-ready .profile-mentor-message.profile-reveal,
+    body[data-page="profile"].profile-reveal-ready .profile-mentor-photo.profile-reveal {
+        transition: none;
+    }
+}
+
+/* The second profile reverses the desktop composition. */
+body[data-page="profile"] .profile-lutfi-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+body[data-page="profile"] .profile-lutfi-photo img {
+    aspect-ratio: 1 / 1;
+    transform: scaleX(-1);
+}
+@media (max-width: 620px) {
+    body[data-page="profile"] .profile-lutfi-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

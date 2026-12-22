@@ -42,7 +42,7 @@
   const currentYear = document.querySelector('#current-year');
   if (currentYear) currentYear.textContent = String(new Date().getFullYear());
 
-  const revealCards = document.querySelectorAll('.profile-vision-card, .profile-mission-card');
+  const revealCards = document.querySelectorAll('.profile-vision-card, .profile-mission-card, .profile-mentor-message, .profile-mentor-photo');
   if ('IntersectionObserver' in window && !reduceMotion.matches) {
     document.body.classList.add('profile-reveal-ready');
     revealCards.forEach((card) => card.classList.add('profile-reveal'));
